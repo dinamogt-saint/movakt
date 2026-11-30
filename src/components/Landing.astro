@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Photo from './Photo.astro';
 import { config, prices, type Currency } from '../config';
 import type ru from '../content/ru.json';
 
@@ -58,7 +59,8 @@ const waitHref = `/${lang}/waitlist`;
   </dialog>
 
   <section class="hero wrap" id="top">
-    <div class="ph hero-photo" role="img" aria-label={t.hero.photoAlt}>4:5</div>
+    <Photo class="hero-photo" name="hero" widths={[480, 800, 1200]} alt={t.hero.photoAlt} eager
+      sizes="(min-width: 900px) min(440px, 36vw), calc(100vw - 40px)" />
     <div class="hero-text">
       <h1>{t.hero.title}</h1>
       <p class="hero-sub">{t.hero.sub}</p>
@@ -92,7 +94,8 @@ const waitHref = `/${lang}/waitlist`;
         <p class="lead">{t.lessons.lead}</p>
         {lessons.map((l) => (
           <article class="lesson">
-            <div class="ph lesson-photo" role="img" aria-label={l.title}>16:10</div>
+            <Photo class="lesson-photo" name={`lesson-${l.num.replace(/^0/, '')}`} widths={[640, 1206]} alt={l.photoAlt}
+              sizes="(min-width: 900px) 640px, calc(100vw - 40px)" />
             <span class="lesson-num num">{l.num}</span>
             <h3>{l.title}</h3>
             <p class="lesson-min num">≈ {l.min} {t.lessons.minutes}</p>
@@ -125,7 +128,7 @@ const waitHref = `/${lang}/waitlist`;
     <div class="wrap sec-grid">
       <h2 class="label" id="s-about">/ {t.about.label} /</h2>
       <div class="about">
-        <div class="ph about-photo" role="img" aria-label={t.about.photoAlt}>3:4</div>
+        <Photo class="about-photo" name="about" widths={[400, 853]} alt={t.about.photoAlt} position="50% 30%" sizes="(min-width: 700px) 360px, min(360px, calc(100vw - 40px))" />
         <div>
           {t.about.body.map((b, i) => <p class={i === 0 ? 'about-text' : 'about-more'}>{b}</p>)}
           <a class="about-link" href={config.instagram} rel="noopener">{t.about.link}</a>
@@ -380,7 +383,7 @@ const waitHref = `/${lang}/waitlist`;
 
   /* hero: photo, headline, the programme as ruled rows */
   .hero { display: grid; gap: 24px; padding-block: 16px 64px; }
-  .hero-photo { aspect-ratio: 4 / 3; }
+  :global(.hero-photo) { aspect-ratio: 4 / 3; --pos: 50% 22%; }
   .hero h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.02em; max-width: 13ch; }
   .hero-sub { margin-top: 12px; color: var(--muted); max-width: 40ch; }
   .hero-list { list-style: none; padding: 0; margin-top: 20px; border-top: 1px solid var(--line); }
@@ -392,7 +395,7 @@ const waitHref = `/${lang}/waitlist`;
   .hero-cta { margin-top: 28px; display: none; }
   @media (min-width: 900px) {
     .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; padding-block: 48px 96px; }
-    .hero-photo { order: 2; aspect-ratio: 4 / 5; }
+    :global(.hero-photo) { order: 2; aspect-ratio: 4 / 5; --pos: 50% 40%; }
     .hero-cta { display: block; }
   }
 
@@ -408,7 +411,7 @@ const waitHref = `/${lang}/waitlist`;
 
   /* lessons */
   .lesson { padding: 40px 0; border-bottom: 1px solid var(--line); max-width: 64ch; }
-  .lesson-photo { aspect-ratio: 16 / 10; margin-bottom: 28px; }
+  :global(.lesson-photo) { aspect-ratio: 16 / 10; margin-bottom: 28px; }
   .lesson-num { display: block; font-size: clamp(48px, 7vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--cobalt); }
   .lesson h3 { margin-top: 20px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
   .lesson-min { margin: 6px 0 16px; font-size: 15px; color: var(--muted); }
@@ -439,7 +442,7 @@ const waitHref = `/${lang}/waitlist`;
 
   /* about */
   .about { display: grid; gap: 28px; }
-  .about-photo { aspect-ratio: 3 / 4; max-width: 360px; }
+  :global(.about-photo) { aspect-ratio: 3 / 4; max-width: 360px; }
   .about-text { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; max-width: 34ch; }
   .about-more { margin-top: 16px; max-width: 52ch; }
   .about-link { display: inline-block; margin-top: 20px; }

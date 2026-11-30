@@ -1,0 +1,31 @@
+---
+// Responsive photo from public/img (made by scripts/photos.mjs). The box's aspect ratio comes from `class`.
+interface Props {
+  name: string;
+  widths: number[];
+  alt: string;
+  sizes: string;
+  class?: string;
+  eager?: boolean;
+  position?: string; // object-position, e.g. "50% 25%"
+}
+const { name, widths, alt, sizes, class: cls, eager, position } = Astro.props;
+const set = (ext: string) => widths.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(', ');
+const largest = widths[widths.length - 1];
+---
+<picture class:list={['photo', cls]} style={position ? `--pos: ${position}` : undefined}>
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img
+    src={`/img/${name}-${largest}.jpg`}
+    srcset={set('jpg')}
+    sizes={sizes}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+</picture>
+<style>
+  .photo { display: block; overflow: hidden; background: var(--surface); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
+</style>
