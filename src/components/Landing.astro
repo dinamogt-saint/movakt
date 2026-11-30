@@ -16,6 +16,9 @@ const home = `/${lang}`;
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
 const waitHref = `/${lang}/waitlist`;
+// Two drifting rows of the same reviews in different order, like a wall of messages.
+const rv = t.reviews.items;
+const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <header class="head wrap">
@@ -144,13 +147,22 @@ const waitHref = `/${lang}/waitlist`;
         <p class="lead">{t.reviews.lead}</p>
       </div>
     </div>
-    <div class="rack-wrap wrap">
-      <ul class="rack" tabindex="0" aria-label={t.reviews.lead}>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <li class="ph rack-item">{t.reviews.placeholder} {n}</li>
-        ))}
-      </ul>
-      <p class="rack-hint">{t.reviews.hint}</p>
+    <div class="drift" tabindex="0" aria-label={t.reviews.lead}>
+      {rows.map((row, r) => (
+        <div class={`drift-row drift-row-${r + 1}`}>
+          {[0, 1].map((copy) => (
+            <ul class="drift-track" aria-hidden={r > 0 || copy > 0 ? 'true' : undefined}>
+              {row.map((v) => (
+                <li class="bubble">
+                  {v.name && <span class="bubble-name">{v.name}</span>}
+                  <p>{v.text}</p>
+                  <span class="bubble-src">{t.reviews.source}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
     </div>
   </section>
 
@@ -449,16 +461,27 @@ const waitHref = `/${lang}/waitlist`;
 
   @media (min-width: 700px) { .about { grid-template-columns: 5fr 7fr; gap: 48px; align-items: end; } }
 
-  /* reviews rack */
-  .rack-wrap { margin-top: 40px; }
-  .rack {
-    list-style: none; padding: 0 0 12px; display: flex; gap: 12px;
-    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    scrollbar-color: var(--ink) transparent; scrollbar-width: thin;
+  /* reviews: two rows drifting in opposite directions; each track is doubled so the loop is seamless */
+  .drift {
+    margin-top: 40px; display: grid; gap: 16px; overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
-  .rack-item { flex: 0 0 min(68vw, 260px); aspect-ratio: 9 / 16; scroll-snap-align: start; }
-  .rack-hint { margin-top: 12px; font-size: 13px; color: var(--muted); }
-  @media (min-width: 900px) { .rack-hint { display: none; } }
+  .drift-row { display: flex; width: max-content; animation: drift 90s linear infinite; }
+  .drift-row-2 { animation-duration: 110s; animation-direction: reverse; }
+  .drift:hover .drift-row, .drift:focus-within .drift-row, .drift:focus .drift-row { animation-play-state: paused; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  .drift-track { list-style: none; margin: 0; padding: 0 8px; display: flex; align-items: flex-start; gap: 16px; }
+  .bubble {
+    width: min(78vw, 340px); padding: 14px 16px 10px; background: var(--surface);
+    border-radius: 16px 16px 16px 4px; font-size: 16px; line-height: 1.5;
+  }
+  .bubble-name { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--cobalt); }
+  .bubble-src { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-align: right; }
+  @media (prefers-reduced-motion: reduce) {
+    .drift { overflow-x: auto; mask-image: none; padding-inline: var(--gutter); }
+    .drift-row { animation: none; }
+    .drift-row-2, .drift-track[aria-hidden] { display: none; }
+  }
 
   /* price: the one upholstered card below the hero */
   .price-card { --line: #d5daec; background: var(--surface); padding: 32px 24px; }

@@ -137,9 +137,30 @@
   },
   "reviews": {
     "label": "reviews",
-    "lead": "What women say after the mini-course",
-    "placeholder": "Review screenshot",
-    "hint": "Swipe sideways"
+    "lead": "What people write after the mini-course and classes",
+    "source": "from Telegram, translated from Russian",
+    "items": [
+      {
+        "name": "Yana",
+        "text": "Katya, I watched the self-correction lesson and wanted to share some feedback. I often notice I'm sitting with a crooked back, but I can never make myself stay upright for long. After your lesson it somehow got easier, I actually want to sit straight. My shoulders feel so light and the stiffness is gone. Thank you!"
+      },
+      {
+        "name": "Ann",
+        "text": "Thank you so much, the workout is clear and interesting to watch 🫶"
+      },
+      {
+        "name": "",
+        "text": "Today I did the last, third strength workout. I think it's brilliant: new sensations in the body and in balance, you can feel the body learning to move differently 😍 And on top of that, our favourite girl thing — glutes on fire 😂🔥"
+      },
+      {
+        "name": "",
+        "text": "Hi Katya. A big thank you for your masterclass and these workouts 😍 I fell in love with these unusual movements at the very first group class, and it's great that I can do them at home too ❤️ My favourite is the hips and chest one, especially after a long day at a desk. It feels like being wrung out like a towel 🤤"
+      },
+      {
+        "name": "",
+        "text": "I love the video! I've been working on my posture for 3 months with free YouTube videos, but this is the first one where I saw the whole body being aligned and attention paid to breathing 🙌 More videos like this please, it's great!"
+      }
+    ]
   },
   "price": {
     "label": "price",
