@@ -8,4 +8,6 @@ MAIL_FROM=MOVA <hello@movakt.com>
 BUNNY_LIBRARY_ID=
 BUNNY_TOKEN_KEY=
 BUNNY_VIDEO_IDS=
+# Used only while Bunny is empty: comma-separated unlisted YouTube IDs, lesson order. Keep out of git (public repo).
+YOUTUBE_VIDEO_IDS=
 TRIBUTE_SHARED_TOKEN=

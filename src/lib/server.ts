@@ -1,4 +1,4 @@
-// Server-only helpers: D1 purchases/tokens, Stripe REST, email, Bunny signed embeds.
+// Server-only helpers: D1 purchases/tokens, Stripe REST, email, lesson video embeds (Bunny or YouTube).
 import { env as cfEnv } from 'cloudflare:workers';
 import { config } from '../config';
 import ru from '../content/ru.json';
@@ -16,6 +16,7 @@ export interface Env {
   BUNNY_LIBRARY_ID?: string;
   BUNNY_TOKEN_KEY?: string;
   BUNNY_VIDEO_IDS?: string;
+  YOUTUBE_VIDEO_IDS?: string;
   TRIBUTE_SHARED_TOKEN?: string;
   ALLOW_MOCK_CHECKOUT?: string;
 }
@@ -143,10 +144,19 @@ export async function sendAccessEmail(opts: { email: string; lang: Lang; link: s
 
 // ---------- Bunny Stream ----------
 
-/** Signed iframe embed URLs, or null per lesson when Bunny is not configured yet. */
+const idList = (v?: string) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+
+/** Lesson iframe URLs: Bunny (signed) when configured, else unlisted YouTube, else null (placeholder). */
 export async function lessonEmbeds(count: number): Promise<(string | null)[]> {
-  const ids = (env.BUNNY_VIDEO_IDS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  const ids = idList(env.BUNNY_VIDEO_IDS);
   const lib = env.BUNNY_LIBRARY_ID;
+  if (!lib || !ids.length) {
+    // shortcut: unlisted YouTube IDs are visible in the page source and can be shared; move to Bunny before launch.
+    const yt = idList(env.YOUTUBE_VIDEO_IDS);
+    return Array.from({ length: count }, (_, i) =>
+      yt[i] ? `https://www.youtube-nocookie.com/embed/${yt[i]}?rel=0&modestbranding=1&playsinline=1` : null,
+    );
+  }
   const key = env.BUNNY_TOKEN_KEY;
   const expires = Math.floor(Date.now() / 1000) + 6 * 3600;
   return Promise.all(
