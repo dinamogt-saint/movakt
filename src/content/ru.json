@@ -172,7 +172,8 @@
       "Доступ навсегда, с любого устройства"
     ],
     "note": "Доступ придёт сразу после оплаты: на почту или в Telegram.",
-    "pay": "Оплатить — {price}"
+    "pay": "Оплатить — {price}",
+    "currency": "Валюта"
   },
   "diag": {
     "metaTitle": "Диагностика осанки в Zoom — €50 | MOVA",
@@ -305,9 +306,9 @@
   "pay": {
     "title": "3 урока по осанке",
     "method": "Способ оплаты",
-    "card": "Картой — €{price}",
+    "card": "Картой — {price}",
     "cardNote": "Visa, Mastercard, Apple Pay, Google Pay. Ссылка на уроки придёт на почту.",
-    "tg": "Из России — через Telegram",
+    "tg": "Из России через Telegram — {price}",
     "tgNote": "Оплата в рублях через СБП. Ссылка на уроки придёт в Telegram.",
     "email": "Email для ссылки на уроки",
     "emailPh": "you@example.com",

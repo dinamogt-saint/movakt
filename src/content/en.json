@@ -172,7 +172,8 @@
       "Lifetime access on any device"
     ],
     "pay": "Pay — {price}",
-    "note": "Your access link arrives by email right after payment."
+    "note": "Your access link arrives right after payment: by email or in Telegram.",
+    "currency": "Currency"
   },
   "diag": {
     "metaTitle": "Posture check on Zoom — €50 | MOVA",
@@ -252,10 +253,10 @@
   "pay": {
     "title": "3 posture lessons",
     "method": "Payment method",
-    "card": "Card — €{price}",
+    "card": "Card — {price}",
     "cardNote": "Visa, Mastercard, Apple Pay, Google Pay. Your link arrives by email.",
-    "tg": "",
-    "tgNote": "",
+    "tg": "From Russia via Telegram — {price}",
+    "tgNote": "Pay in roubles via SBP. Your lesson link arrives in Telegram.",
     "email": "Email for your lesson link",
     "emailPh": "you@example.com",
     "submit": "Pay",

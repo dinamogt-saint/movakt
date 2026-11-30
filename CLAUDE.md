@@ -6,7 +6,7 @@ Landing + sales site for Katerina's 3-lesson posture mini-course. Full spec: doc
 - All copy lives in src/content/ru.json and src/content/en.json. No hardcoded strings in markup.
 - Prices (EUR/RUB, current + crossed-out) and outbound links: src/config.ts only.
 - Routes: RU at /ru, EN at /en; `/` redirects by Accept-Language/country. Old /thanks and /access 301 to /ru/....
-- Landing pages are server-rendered: currency follows the visitor's country (RU/BY → roubles + Tribute preselected, else euros). Test with `?cur=rub` / `?cur=eur`. EN always shows euros (card only).
+- Currency (RU and EN): both prices are in the markup (Money.astro) and `<html data-cur>` picks one before paint. Order: `?cur=rub|eur` (testing) > the visitor's €/₽ switch (localStorage) > Russian/Belarusian device time zone (survives a VPN) > Cloudflare country RU/BY > euros. Roubles preselect Tribute in the pay dialog; both methods are offered on both languages.
 - Page: src/components/Landing.astro (takes `t` + `lang`). Service pages use src/components/Shell.astro.
 - Design direction contract: .impeccable/surfaces/src-pages-index-astro.md. Palette «Мел и кобальт»: white ground (#fafafb), graphite ink (#15171c), cobalt (#2747d6) only on the lesson numbers. Colour otherwise lives in photos. Square corners, no shadows/gradients, 1px lines, Onest.
 

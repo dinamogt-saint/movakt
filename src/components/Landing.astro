@@ -1,17 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Photo from './Photo.astro';
+import Money from './Money.astro';
 import { config, prices, type Currency } from '../config';
 import type ru from '../content/ru.json';
 
 interface Props { t: typeof ru; lang: 'ru' | 'en'; currency: Currency }
 const { t, lang } = Astro.props;
-// EN has card payment only, so it always shows euros.
-const currency: Currency = lang === 'en' ? 'eur' : Astro.props.currency;
+// Server's guess from the country; the inline script below refines it (time zone, saved choice) before paint.
+const { currency } = Astro.props;
 const p = prices(currency);
 const eur = prices('eur');
 const rub = prices('rub');
-const price = (s: string) => s.replace('{price}', p.now);
+const split = (s: string) => s.split('{price}');
 const home = `/${lang}`;
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
@@ -21,6 +22,17 @@ const rv = t.reviews.items;
 const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
+  <script is:inline define:vars={{ serverCur: currency }}>
+    // Runs before paint: ?cur= (testing) > saved choice > Russian/Belarusian device time zone (survives a VPN) > country.
+    (function () {
+      var q = new URLSearchParams(location.search).get('cur'), saved = null, tz = '';
+      try { saved = localStorage.getItem('cur'); } catch (e) {}
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var ruTz = /^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
+      var cur = q === 'rub' || q === 'eur' ? q : saved === 'rub' || saved === 'eur' ? saved : serverCur === 'rub' || ruTz.test(tz) ? 'rub' : 'eur';
+      document.documentElement.dataset.cur = cur;
+    })();
+  </script>
   <header class="head wrap">
     <a class="logo" href={home}>MOVA<span class="logo-kt">KT</span></a>
     <nav class="langs" aria-label={t.header.langLabel}>
@@ -32,7 +44,7 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
       <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h18M0 6h18M0 11h18" /></svg>
       {t.header.menu}
     </button>
-    <button class="btn btn-line btn-sm head-buy" type="button" data-pay>{price(t.header.buy)}</button>
+    <button class="btn btn-line btn-sm head-buy" type="button" data-pay><span>{split(t.header.buy)[0]}<Money />{split(t.header.buy)[1]}</span></button>
     <nav class="nav" aria-label={t.header.navLabel}>
       {t.header.nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <span class="nav-rule" aria-hidden="true"></span>
@@ -72,7 +84,7 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
       </ul>
       <p class="hero-note">{t.hero.note}</p>
       <div class="hero-cta">
-        <button class="btn btn-solid" type="button" data-pay>{t.hero.cta} — {p.now}</button>
+        <button class="btn btn-solid" type="button" data-pay><span>{t.hero.cta} — <Money /></span></button>
       </div>
     </div>
   </section>
@@ -174,9 +186,13 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
         <ul class="price-list">
           {t.price.includes.map((i) => <li>{i}</li>)}
         </ul>
-        <p class="price-num num"><s class="old">{p.old}</s> {p.now}</p>
+        <p class="price-num num"><s class="old"><Money old /></s> <Money /></p>
+        <div class="cur-switch" role="group" aria-label={t.price.currency}>
+          <button type="button" data-cur-set="eur" aria-pressed="false">€</button>
+          <button type="button" data-cur-set="rub" aria-pressed="false">₽</button>
+        </div>
         <div class="price-actions">
-          <button class="btn btn-solid" type="button" data-pay>{price(t.price.pay)}</button>
+          <button class="btn btn-solid" type="button" data-pay><span>{split(t.price.pay)[0]}<Money />{split(t.price.pay)[1]}</span></button>
         </div>
         <p class="price-note">{t.price.note}</p>
       </div>
@@ -236,7 +252,7 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
   </footer>
 
   <div class="sticky" data-sticky>
-    <span class="sticky-price num"><s class="old">{p.old}</s> {p.now}</span>
+    <span class="sticky-price num"><s class="old"><Money old /></s> <Money /></span>
     <button class="btn btn-solid" type="button" data-pay>{t.sticky.buy}</button>
   </div>
 
@@ -247,21 +263,17 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
         <button class="pay-close" type="button" data-pay-close aria-label={t.pay.close}></button>
       </div>
       <p class="pay-price num" data-pay-price data-eur={eur.now} data-eur-old={eur.old} data-rub={rub.now} data-rub-old={rub.old}><s class="old">{p.old}</s> <span>{p.now}</span></p>
-      {lang === 'ru' ? (
-        <fieldset class="pay-methods">
-          <legend>{t.pay.method}</legend>
-          <label class="pay-method">
-            <input type="radio" name="method" value="card" checked={currency === 'eur'} />
-            <span><b>{t.pay.card.replace('{price}', eur.now)}</b><small>{t.pay.cardNote}</small></span>
-          </label>
-          <label class="pay-method">
-            <input type="radio" name="method" value="telegram" checked={currency === 'rub'} />
-            <span><b>{t.pay.tg}</b><small>{t.pay.tgNote}</small></span>
-          </label>
-        </fieldset>
-      ) : (
-        <input type="hidden" name="method" value="card" />
-      )}
+      <fieldset class="pay-methods">
+        <legend>{t.pay.method}</legend>
+        <label class="pay-method">
+          <input type="radio" name="method" value="card" checked={currency === 'eur'} />
+          <span><b>{t.pay.card.replace('{price}', eur.now)}</b><small>{t.pay.cardNote}</small></span>
+        </label>
+        <label class="pay-method">
+          <input type="radio" name="method" value="telegram" checked={currency === 'rub'} />
+          <span><b>{t.pay.tg.replace('{price}', rub.now)}</b><small>{t.pay.tgNote}</small></span>
+        </label>
+      </fieldset>
       <div class="pay-email" data-email-row>
         <label for="pay-email">{t.pay.email}</label>
         <input id="pay-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder={t.pay.emailPh} aria-describedby="pay-msg" />
@@ -286,7 +298,17 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
     new IntersectionObserver(([e]) => bar.toggleAttribute('hidden', e.isIntersecting)).observe(priceSec);
   }
 
-  // Payment dialog: one entry point, card (Stripe) or Telegram (Tribute, RU only).
+  // Currency switch next to the price; the choice is remembered on this device.
+  const curButtons = document.querySelectorAll<HTMLButtonElement>('[data-cur-set]');
+  const showCur = () => curButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.curSet === document.documentElement.dataset.cur)));
+  curButtons.forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.cur = b.dataset.curSet!;
+    try { localStorage.setItem('cur', b.dataset.curSet!); } catch {}
+    showCur();
+  }));
+  showCur();
+
+  // Payment dialog: one entry point, card (Stripe, euros) or Telegram (Tribute, roubles), on both languages.
   const dialog = document.querySelector<HTMLDialogElement>('[data-pay-dialog]');
   const form = document.querySelector<HTMLFormElement>('[data-pay-form]');
   if (dialog && form) {
@@ -305,7 +327,12 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
       priceEl.querySelector('span')!.textContent = m === 'card' ? d.eur! : d.rub!;
     };
     form.addEventListener('change', sync);
-    document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => { sync(); dialog.showModal(); }));
+    const pick = () => {
+      // Preselect the method that matches the currency the visitor sees.
+      const want = document.documentElement.dataset.cur === 'rub' ? 'telegram' : 'card';
+      form.querySelector<HTMLInputElement>(`input[name=method][value=${want}]`)!.checked = true;
+    };
+    document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => { pick(); sync(); dialog.showModal(); }));
     dialog.querySelector('[data-pay-close]')!.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     form.addEventListener('submit', async (e) => {
@@ -491,6 +518,12 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
   .price-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .old { color: var(--muted); font-size: 0.5em; font-weight: 400; text-decoration-thickness: 1px; }
   .price-num { margin-top: 32px; font-size: clamp(56px, 8vw, 88px); line-height: 1; letter-spacing: -0.02em; }
+  .cur-switch { display: inline-flex; margin-top: 16px; border: 1px solid var(--ink); }
+  .cur-switch button {
+    min-width: 44px; min-height: 36px; padding: 0 12px; border: 0; background: transparent; color: var(--ink);
+    font: 500 16px var(--font); cursor: pointer;
+  }
+  .cur-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   .price-actions { display: grid; gap: 12px; margin-top: 28px; }
   @media (min-width: 700px) { .price-actions { grid-auto-flow: column; justify-content: start; } }
   .price-note { margin-top: 20px; font-size: 15px; color: var(--muted); }
@@ -565,8 +598,8 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
     background: var(--bg); color: var(--ink);
   }
   .sticky[hidden] { display: none; }
-  .sticky-price { font-size: 26px; font-weight: 500; }
+  .sticky-price { font-size: 24px; font-weight: 500; white-space: nowrap; }
   .sticky .old { color: rgb(255 255 255 / 0.55); }
-  .sticky .btn { min-width: 180px; }
+  .sticky .btn { min-width: 0; padding-inline: 18px; white-space: nowrap; }
   @media (min-width: 900px) { .sticky { display: none; } }
 </style>

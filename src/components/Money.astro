@@ -1,0 +1,7 @@
+---
+// Both prices in the markup; global.css shows one by <html data-cur> (set before paint in Landing).
+import { prices } from '../config';
+interface Props { old?: boolean }
+const k = Astro.props.old ? 'old' : 'now';
+---
+<span class="cur-eur">{prices('eur')[k]}</span><span class="cur-rub">{prices('rub')[k]}</span>
