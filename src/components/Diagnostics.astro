@@ -1,27 +1,20 @@
 ---
 // Posture check page (variant B from Claude Design + the dark sticky bar from C).
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
 import { config } from '../config';
 import type ru from '../content/ru.json';
 
 interface Props { t: typeof ru; lang: 'ru' | 'en' }
 const { t, lang } = Astro.props;
 const d = t.diag;
-const home = `/${lang}`;
 const price = `€${config.diagnosticsEur}`;
 const bookHref = `/${lang}/book`;
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Layout lang={lang} title={d.metaTitle} description={d.metaDescription}>
-  <header class="head wrap">
-    <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
-    <nav class="langs" aria-label={t.header.langLabel}>
-      <a href="/ru/diagnostics" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
-      <span aria-hidden="true">/</span>
-      <a href="/en/diagnostics" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-    </nav>
-    <a class="back" href={home}>{d.back}</a>
-  </header>
+  <SiteHeader t={t} lang={lang} paths={{ ru: '/ru/diagnostics', en: '/en/diagnostics' }} />
 
   <main class="wrap diag">
     <div class="intro">
@@ -51,11 +44,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     <a class="btn" href={bookHref}>{d.ctaShort}</a>
   </div>
 
-  <footer class="foot wrap">
-    <a href={`mailto:${config.email}`}>{config.email}</a>
-    <a href={config.instagram} rel="noopener">Instagram</a>
-    <a href={config.telegram} rel="noopener">Telegram</a>
-  </footer>
+  <SiteFooter t={t} lang={lang} />
 </Layout>
 
 <script>
@@ -68,12 +57,6 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 </script>
 
 <style>
-  .head { display: flex; align-items: center; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
-  .langs { display: flex; gap: 6px; font-size: 13px; color: var(--muted); }
-  .langs a { text-decoration: none; }
-  .langs a[aria-current] { color: var(--ink); }
-  .back { margin-left: auto; font-size: 15px; }
-  @media (min-width: 900px) { .head { padding-block: 20px; } }
 
   .diag { display: grid; gap: 24px; padding-block: 32px 48px; }
   .diag h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.02em; max-width: 14ch; }
@@ -117,5 +100,4 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   .bar .btn:focus-visible { outline-color: #ffffff; }
   @media (min-width: 900px) { .bar { display: none; } }
 
-  .foot { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 32px 40px; font-size: 15px; color: var(--muted); }
 </style>

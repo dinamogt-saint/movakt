@@ -1,0 +1,32 @@
+---
+// Site footer shared by the landing and the inner pages.
+import { config } from '../config';
+import type ru from '../content/ru.json';
+interface Props { t: typeof ru; lang: 'ru' | 'en' }
+const { t, lang } = Astro.props;
+---
+<footer class="foot" id="contacts">
+  <div class="wrap foot-grid">
+    <p class="foot-disc">{t.footer.disclaimer}</p>
+    <div class="foot-cols">
+      <p>
+        <a href={`mailto:${config.email}`}>{config.email}</a><br />
+        <a href={config.instagram} rel="noopener">Instagram</a> · <a href={config.telegram} rel="noopener">Telegram</a>
+      </p>
+      <p>
+        <a href={`/${lang}/terms`}>{t.footer.terms}</a><br />
+        <a href={`/${lang}/privacy`}>{t.footer.privacy}</a><br />
+        <a href={`/${lang}/access`}>{t.footer.lost}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--line); color: var(--muted); padding: 56px 0 120px; font-size: 15px; }
+  @media (min-width: 900px) { .foot { padding-bottom: 56px; } }
+  .foot-grid { display: grid; gap: 32px; }
+  .foot-disc { color: var(--ink); max-width: 48ch; }
+  .foot-cols { display: grid; gap: 20px; }
+  @media (min-width: 700px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
+</style>

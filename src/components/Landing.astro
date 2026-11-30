@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Photo from './Photo.astro';
 import Money from './Money.astro';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
 import { config, prices, type Currency } from '../config';
 import type ru from '../content/ru.json';
 
@@ -13,7 +15,6 @@ const p = prices(currency);
 const eur = prices('eur');
 const rub = prices('rub');
 const split = (s: string) => s.split('{price}');
-const home = `/${lang}`;
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
 const waitHref = `/${lang}/waitlist`;
@@ -22,56 +23,7 @@ const rv = t.reviews.items;
 const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
-  <script is:inline define:vars={{ serverCur: currency }}>
-    // Runs before paint: ?cur= (testing) > saved choice > Russian/Belarusian device time zone (survives a VPN) > country.
-    (function () {
-      var q = new URLSearchParams(location.search).get('cur'), saved = null, tz = '';
-      try { saved = localStorage.getItem('cur'); } catch (e) {}
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-      var ruTz = /^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
-      var cur = q === 'rub' || q === 'eur' ? q : saved === 'rub' || saved === 'eur' ? saved : serverCur === 'rub' || ruTz.test(tz) ? 'rub' : 'eur';
-      document.documentElement.dataset.cur = cur;
-    })();
-  </script>
-  <header class="head wrap">
-    <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
-    <nav class="langs" aria-label={t.header.langLabel}>
-      <a href="/ru" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
-      <span aria-hidden="true">/</span>
-      <a href="/en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-    </nav>
-    <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog">
-      <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h18M0 6h18M0 11h18" /></svg>
-      {t.header.menu}
-    </button>
-    <button class="btn btn-line btn-sm head-buy" type="button" data-pay><span>{split(t.header.buy)[0]}<Money />{split(t.header.buy)[1]}</span></button>
-    <nav class="nav" aria-label={t.header.navLabel}>
-      {t.header.nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <span class="nav-rule" aria-hidden="true"></span>
-      <a class="nav-page" href={diagHref}>{t.header.diag}</a>
-      <a class="nav-page" href={waitHref}>{t.header.course}</a>
-    </nav>
-  </header>
-
-  <dialog class="sheet" data-menu aria-label={t.header.navLabel}>
-    <div class="sheet-head">
-      <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
-      <nav class="langs" aria-label={t.header.langLabel}>
-        <a href="/ru" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
-        <span aria-hidden="true">/</span>
-        <a href="/en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
-      </nav>
-      <button class="sheet-close" type="button" data-menu-close aria-label={t.header.close}></button>
-    </div>
-    <nav class="sheet-nav" aria-label={t.header.navLabel}>
-      {t.header.nav.map((n) => <a href={n.href} data-menu-close>{n.label}</a>)}
-    </nav>
-    <div class="sheet-more">
-      <span>{t.header.more}</span>
-      <a href={diagHref}><span>{t.next.diagTitle}</span><span class="num">€{config.diagnosticsEur}</span></a>
-      <a href={waitHref}><span>{t.next.courseTitle}</span><span>{t.next.when.toLowerCase()}</span></a>
-    </div>
-  </dialog>
+  <SiteHeader t={t} lang={lang} currency={currency} landing />
 
   <section class="hero wrap" id="top">
     <Photo class="hero-photo" name="hero" widths={[480, 800, 1200]} alt={t.hero.photoAlt} eager
@@ -234,22 +186,7 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
     </div>
   </section>
 
-  <footer class="foot" id="contacts">
-    <div class="wrap foot-grid">
-      <p class="foot-disc">{t.footer.disclaimer}</p>
-      <div class="foot-cols">
-        <p>
-          <a href={`mailto:${config.email}`}>{config.email}</a><br />
-          <a href={config.instagram} rel="noopener">Instagram</a> · <a href={config.telegram} rel="noopener">Telegram</a>
-        </p>
-        <p>
-          <a href={`/${lang}/terms`}>{t.footer.terms}</a><br />
-          <a href={`/${lang}/privacy`}>{t.footer.privacy}</a><br />
-          <a href={`/${lang}/access`}>{t.footer.lost}</a>
-        </p>
-      </div>
-    </div>
-  </footer>
+  <SiteFooter t={t} lang={lang} />
 
   <div class="sticky" data-sticky>
     <span class="sticky-price num"><s class="old"><Money old /></s> <Money /></span>
@@ -286,11 +223,6 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 </Layout>
 
 <script>
-  // Phone menu sheet; section links close it so the page scrolls to the anchor.
-  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
-  document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
-  menu?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => menu.close()));
-
   // Sticky buy bar: always on (mobile only via CSS), hidden while the price block is visible.
   const bar = document.querySelector<HTMLElement>('[data-sticky]');
   const priceSec = document.getElementById('price');
@@ -360,65 +292,6 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 </script>
 
 <style>
-  /* header */
-  .head {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 16px; row-gap: 10px;
-    padding-block: 14px 12px; border-bottom: 1px solid var(--line);
-  }
-  .langs { display: flex; gap: 6px; font-size: 13px; color: var(--muted); }
-  .langs a { text-decoration: none; }
-  .langs a[aria-current] { color: var(--ink); }
-  .head-buy { margin-left: auto; }
-  .nav {
-    order: 3; flex: 1 0 100%; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none;
-    font-size: 15px; font-weight: 500;
-  }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { text-decoration: none; white-space: nowrap; }
-  .nav a:hover { color: var(--muted); }
-  .nav-rule { width: 1px; height: 20px; background: var(--line); align-self: center; }
-  .nav .nav-page { text-decoration: underline; }
-
-  /* phone: the section row turns into a «Меню» button + sheet */
-  .menu-btn {
-    margin-left: auto; min-height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px; font: 500 15px var(--font); color: inherit;
-  }
-  .head-buy { margin-left: 0; }
-  @media (max-width: 899px) {
-    .head { flex-wrap: nowrap; }
-    .head > .langs, .nav { display: none; }
-  }
-  @media (min-width: 900px) {
-    .menu-btn { display: none; }
-    .head { flex-wrap: nowrap; padding-block: 20px; }
-    .nav { order: 0; flex: 0 1 auto; margin-left: auto; gap: 24px; }
-    .head-buy { margin-left: 24px; order: 1; }
-  }
-
-  .sheet {
-    margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0;
-    background: var(--bg); color: var(--ink);
-  }
-  .sheet::backdrop { background: var(--bg); }
-  .sheet-head {
-    display: flex; align-items: center; gap: 14px; padding: 10px var(--gutter); border-bottom: 1px solid var(--line);
-  }
-  .sheet-close { position: relative; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: inherit; }
-  .sheet-close::before, .sheet-close::after {
-    content: ''; position: absolute; left: 12px; top: 21px; width: 20px; height: 1px; background: currentColor; transform: rotate(45deg);
-  }
-  .sheet-close::after { transform: rotate(-45deg); }
-  .sheet-nav { display: flex; flex-direction: column; padding: 8px var(--gutter) 0; font-size: 24px; font-weight: 500; }
-  .sheet-nav a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .sheet-nav a::first-letter { text-transform: uppercase; }
-  .sheet-more { display: flex; flex-direction: column; margin-top: 28px; padding: 0 var(--gutter) 32px; }
-  .sheet-more > span { font-size: 13px; color: var(--muted); }
-  .sheet-more a {
-    display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
-    text-decoration: none; font-size: 18px; font-weight: 500;
-  }
-  .sheet-more a span + span { color: var(--muted); font-weight: 400; }
 
   /* hero: photo, headline, the programme as ruled rows */
   .hero { display: grid; gap: 24px; padding-block: 16px 64px; }
@@ -545,13 +418,6 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
   .next-card .btn { margin-top: auto; }
   .next-card .next-big + .btn { margin-top: 20px; }
 
-  /* footer */
-  .foot { border-top: 1px solid var(--line); color: var(--muted); padding: 56px 0 120px; font-size: 15px; }
-  @media (min-width: 900px) { .foot { padding-bottom: 56px; } }
-  .foot-grid { display: grid; gap: 32px; }
-  .foot-disc { color: var(--ink); max-width: 48ch; }
-  .foot-cols { display: grid; gap: 20px; }
-  @media (min-width: 700px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
 
   /* payment dialog */
   .pay {

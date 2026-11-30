@@ -7,8 +7,9 @@ interface Props { lang: 'ru' | 'en'; type: 'diagnostics' | 'course' }
 const { lang, type } = Astro.props;
 const t = (lang === 'en' ? en : ru).lead;
 const head = t[type];
+const slug = type === 'course' ? 'waitlist' : 'book';
 ---
-<Shell lang={lang} title={head.title}>
+<Shell lang={lang} title={head.title} paths={{ ru: `/ru/${slug}`, en: `/en/${slug}` }}>
   <div class="lead-page">
     <h1>{head.title}</h1>
     <p class="sub">{head.sub}</p>

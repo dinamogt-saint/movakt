@@ -1,0 +1,140 @@
+---
+// Site header shared by the landing and the inner pages: logo, RU/EN, section menu (a sheet on phones), buy button.
+// On inner pages the section links point back to the landing and «Купить» goes to the price block.
+import Money from './Money.astro';
+import { config, type Currency } from '../config';
+import type ru from '../content/ru.json';
+
+interface Props {
+  t: typeof ru;
+  lang: 'ru' | 'en';
+  landing?: boolean;
+  currency?: Currency; // server guess from the country; inner pages are static, so euros
+  paths?: { ru: string; en: string }; // where RU/EN lead from this page
+}
+const { t, lang, landing = false, currency = 'eur', paths = { ru: '/ru', en: '/en' } } = Astro.props;
+const home = `/${lang}`;
+const at = (hash: string) => (landing ? hash : `${home}${hash}`);
+const diagHref = `/${lang}/diagnostics`;
+const waitHref = `/${lang}/waitlist`;
+const buy = t.header.buy.split('{price}');
+---
+<script is:inline define:vars={{ serverCur: currency }}>
+  // Runs before paint: ?cur= (testing) > saved choice > Russian/Belarusian device time zone (survives a VPN) > country.
+  (function () {
+    var q = new URLSearchParams(location.search).get('cur'), saved = null, tz = '';
+    try { saved = localStorage.getItem('cur'); } catch (e) {}
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var ruTz = /^(Europe\/(Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/;
+    var cur = q === 'rub' || q === 'eur' ? q : saved === 'rub' || saved === 'eur' ? saved : serverCur === 'rub' || ruTz.test(tz) ? 'rub' : 'eur';
+    document.documentElement.dataset.cur = cur;
+  })();
+</script>
+<header class="head wrap">
+  <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
+  <nav class="langs" aria-label={t.header.langLabel}>
+    <a href={paths.ru} aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
+    <span aria-hidden="true">/</span>
+    <a href={paths.en} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  </nav>
+  <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog">
+    <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h18M0 6h18M0 11h18" /></svg>
+    {t.header.menu}
+  </button>
+  {landing
+    ? <button class="btn btn-line btn-sm head-buy" type="button" data-pay><span>{buy[0]}<Money />{buy[1]}</span></button>
+    : <a class="btn btn-line btn-sm head-buy" href={at('#price')}><span>{buy[0]}<Money />{buy[1]}</span></a>}
+  <nav class="nav" aria-label={t.header.navLabel}>
+    {t.header.nav.map((n) => <a href={at(n.href)}>{n.label}</a>)}
+    <span class="nav-rule" aria-hidden="true"></span>
+    <a class="nav-page" href={diagHref}>{t.header.diag}</a>
+    <a class="nav-page" href={waitHref}>{t.header.course}</a>
+  </nav>
+</header>
+
+<dialog class="sheet" data-menu aria-label={t.header.navLabel}>
+  <div class="sheet-head">
+    <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
+    <nav class="langs" aria-label={t.header.langLabel}>
+      <a href={paths.ru} aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
+      <span aria-hidden="true">/</span>
+      <a href={paths.en} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+    </nav>
+    <button class="sheet-close" type="button" data-menu-close aria-label={t.header.close}></button>
+  </div>
+  <nav class="sheet-nav" aria-label={t.header.navLabel}>
+    {t.header.nav.map((n) => <a href={at(n.href)} data-menu-close>{n.label}</a>)}
+  </nav>
+  <div class="sheet-more">
+    <span>{t.header.more}</span>
+    <a href={diagHref}><span>{t.next.diagTitle}</span><span class="num">€{config.diagnosticsEur}</span></a>
+    <a href={waitHref}><span>{t.next.courseTitle}</span><span>{t.next.when.toLowerCase()}</span></a>
+  </div>
+</dialog>
+
+<script>
+  // Phone menu sheet; section links close it so the page scrolls to the anchor.
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
+  menu?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => menu.close()));
+</script>
+
+<style>
+  .head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px; row-gap: 10px;
+    padding-block: 14px 12px; border-bottom: 1px solid var(--line);
+  }
+  .langs { display: flex; gap: 6px; font-size: 13px; color: var(--muted); }
+  .langs a { text-decoration: none; }
+  .langs a[aria-current] { color: var(--ink); }
+  .nav {
+    order: 3; flex: 1 0 100%; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none;
+    font-size: 15px; font-weight: 500;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { text-decoration: none; white-space: nowrap; }
+  .nav a:hover { color: var(--muted); }
+  .nav-rule { width: 1px; height: 20px; background: var(--line); align-self: center; }
+  .nav .nav-page { text-decoration: underline; }
+
+  /* phone: the section row turns into a «Меню» button + sheet */
+  .menu-btn {
+    margin-left: auto; min-height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; font: 500 15px var(--font); color: inherit;
+  }
+  .head-buy { margin-left: 0; }
+  @media (max-width: 899px) {
+    .head { flex-wrap: nowrap; }
+    .head > .langs, .nav { display: none; }
+  }
+  @media (min-width: 900px) {
+    .menu-btn { display: none; }
+    .head { flex-wrap: nowrap; padding-block: 20px; }
+    .nav { order: 0; flex: 0 1 auto; margin-left: auto; gap: 24px; }
+    .head-buy { margin-left: 24px; order: 1; }
+  }
+
+  .sheet {
+    margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0;
+    background: var(--bg); color: var(--ink);
+  }
+  .sheet::backdrop { background: var(--bg); }
+  .sheet-head {
+    display: flex; align-items: center; gap: 14px; padding: 10px var(--gutter); border-bottom: 1px solid var(--line);
+  }
+  .sheet-close { position: relative; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: inherit; }
+  .sheet-close::before, .sheet-close::after {
+    content: ''; position: absolute; left: 12px; top: 21px; width: 20px; height: 1px; background: currentColor; transform: rotate(45deg);
+  }
+  .sheet-close::after { transform: rotate(-45deg); }
+  .sheet-nav { display: flex; flex-direction: column; padding: 8px var(--gutter) 0; font-size: 24px; font-weight: 500; }
+  .sheet-nav a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sheet-nav a::first-letter { text-transform: uppercase; }
+  .sheet-more { display: flex; flex-direction: column; margin-top: 28px; padding: 0 var(--gutter) 32px; }
+  .sheet-more > span { font-size: 13px; color: var(--muted); }
+  .sheet-more a {
+    display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; font-size: 18px; font-weight: 500;
+  }
+  .sheet-more a span + span { color: var(--muted); font-weight: 400; }
+</style>
