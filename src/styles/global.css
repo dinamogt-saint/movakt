@@ -73,9 +73,9 @@ p { text-wrap: pretty; }
   .sec-grid > .label { position: sticky; top: 32px; align-self: start; }
 }
 
-/* logo: spaced caps wordmark with a small KT */
+/* logo «MOVA KATE», index variant: KATE small and cobalt at the top right (brand/ has the SVG/PNG files) */
 .logo { display: inline-flex; align-items: flex-start; gap: 4px; font-weight: 600; letter-spacing: 0.16em; font-size: 16px; text-decoration: none; }
-.logo-kt { font-size: 9px; font-weight: 500; letter-spacing: 0.1em; opacity: 0.75; margin-top: 1px; }
+.logo-idx { font-size: 8px; font-weight: 500; letter-spacing: 0.14em; color: var(--cobalt); margin-top: 1px; }
 
 /* currency: both prices are rendered, <html data-cur> picks one (default euros) */
 html:not([data-cur="rub"]) .cur-rub, html[data-cur="rub"] .cur-eur { display: none; }
