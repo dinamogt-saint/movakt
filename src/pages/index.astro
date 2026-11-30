@@ -1,5 +1,10 @@
 ---
-import Landing from '../components/Landing.astro';
-import t from '../content/ru.json';
+// Root: send Russian speakers / CIS visitors to /ru, everyone else to /en.
+export const prerender = false;
+const al = (Astro.request.headers.get('accept-language') || '').toLowerCase();
+const cf = (Astro.request as Request & { cf?: { country?: string } }).cf;
+const country = (cf?.country || Astro.request.headers.get('cf-ipcountry') || '').toUpperCase();
+const ruLang = /(^|,)\s*(ru|uk|be|kk)\b/.test(al);
+const ruCountry = ['RU', 'BY', 'KZ', 'UA', 'KG', 'AM', 'GE', 'MD', 'UZ', 'AZ', 'TJ'].includes(country);
+return Astro.redirect(ruLang || ruCountry ? '/ru' : '/en', 302);
 ---
-<Landing t={t} lang="ru" />

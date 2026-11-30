@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { config } from '../config';
 interface Props { lang: 'ru' | 'en'; title: string; noindex?: boolean }
 const { lang, title, noindex } = Astro.props;
-const home = lang === 'en' ? '/en' : '/';
+const home = `/${lang}`;
 ---
 <Layout lang={lang} title={`${title} | MOVA`} description={title} noindex={noindex}>
   <header class="s-head wrap">

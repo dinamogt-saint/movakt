@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 
 export default defineConfig({
-  site: 'https://movakt.com',
+  site: 'https://movakate.com',
   adapter: cloudflare(),
-  i18n: { locales: ['ru', 'en'], defaultLocale: 'ru', routing: { prefixDefaultLocale: false } },
+  // Locales are plain folders: /ru and /en. Root (/) redirects by language/country.
 });

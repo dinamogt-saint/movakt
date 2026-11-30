@@ -1,8 +1,31 @@
-// Single place to change price and outbound links.
+// Single place to change prices and outbound links.
 export const config = {
-  priceEur: 9,
-  tributeUrl: '#', // TRIBUTE_PRODUCT_URL, stage 3
+  priceEur: 9, // what Stripe charges
+  priceEurOld: 18, // shown crossed out
+  priceRub: 990, // Tribute product price (set the same in Tribute)
+  priceRubOld: 1800, // shown crossed out
+  tributeUrl: 'https://web.tribute.tg/p/IMW', // TODO: confirm this is the live product, not the example
+  // Visitors from these countries see roubles and pay via Tribute by default.
+  rubCountries: ['RU', 'BY'],
+  diagnosticsEur: 50,
+  // shortcut: both buttons open Katya's Telegram; swap for a booking page / waitlist form when they exist.
+  diagnosticsUrl: 'https://t.me/katerinahim',
+  waitlistUrl: 'https://t.me/katerinahim',
   instagram: 'https://www.instagram.com/kate.himicheva/',
   telegram: 'https://t.me/katerinahim',
-  email: 'hello@movakt.com', // placeholder until support contact is confirmed
+  email: 'hello@movakate.com', // placeholder until support contact is confirmed
 };
+
+export type Currency = 'eur' | 'rub';
+
+export const prices = (c: Currency) =>
+  c === 'rub'
+    ? { now: `${config.priceRub} ₽`, old: `${config.priceRubOld} ₽` }
+    : { now: `€${config.priceEur}`, old: `€${config.priceEurOld}` };
+
+// Country from Cloudflare (request.cf / CF-IPCountry header); falls back to EUR.
+export function currencyFor(request: Request): Currency {
+  const cf = (request as Request & { cf?: { country?: string } }).cf;
+  const country = (cf?.country || request.headers.get('cf-ipcountry') || '').toUpperCase();
+  return config.rubCountries.includes(country) ? 'rub' : 'eur';
+}

@@ -5,7 +5,7 @@ import en from '../content/en.json';
 interface Props { lang: 'ru' | 'en' }
 const { lang } = Astro.props;
 const t = (lang === 'en' ? en : ru).thanks;
-const prefix = lang === 'en' ? '/en' : '';
+const prefix = `/${lang}`;
 ---
 <Shell lang={lang} title={t.title} noindex>
   <div class="box" data-thanks data-ready={t.ready} data-slow={t.slow}>

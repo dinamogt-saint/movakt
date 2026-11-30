@@ -1,18 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { config } from '../config';
+import { config, prices, type Currency } from '../config';
 import type ru from '../content/ru.json';
 
-interface Props { t: typeof ru; lang: 'ru' | 'en' }
+interface Props { t: typeof ru; lang: 'ru' | 'en'; currency: Currency }
 const { t, lang } = Astro.props;
-const price = (s: string) => s.replace('{price}', String(config.priceEur));
+// EN has card payment only, so it always shows euros.
+const currency: Currency = lang === 'en' ? 'eur' : Astro.props.currency;
+const p = prices(currency);
+const eur = prices('eur');
+const rub = prices('rub');
+const price = (s: string) => s.replace('{price}', p.now);
+const home = `/${lang}`;
 const lessons = t.lessons.items;
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <header class="head wrap">
-    <a class="logo" href={lang === 'ru' ? '/' : '/en'}>MOVA<span class="logo-kt">KT</span></a>
+    <a class="logo" href={home}>MOVA<span class="logo-kt">KT</span></a>
     <nav class="langs" aria-label={t.header.langLabel}>
-      <a href="/" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
+      <a href="/ru" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
       <span aria-hidden="true">/</span>
       <a href="/en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
     </nav>
@@ -32,7 +38,7 @@ const lessons = t.lessons.items;
       </ul>
       <p class="hero-note">{t.hero.note}</p>
       <div class="hero-cta">
-        <button class="btn btn-solid" type="button" data-pay>{t.hero.cta} — €{config.priceEur}</button>
+        <button class="btn btn-solid" type="button" data-pay>{t.hero.cta} — {p.now}</button>
       </div>
     </div>
   </section>
@@ -42,7 +48,7 @@ const lessons = t.lessons.items;
       <h2 class="label" id="s-for">/ {t.audience.label} /</h2>
       <div>
         <p class="lead">{t.audience.lead}</p>
-        <ul class="cells">
+        <ul class="ticks">
           {t.audience.items.map((item) => <li>{item}</li>)}
         </ul>
         <p class="outro">{t.audience.outro}</p>
@@ -57,6 +63,7 @@ const lessons = t.lessons.items;
         <p class="lead">{t.lessons.lead}</p>
         {lessons.map((l) => (
           <article class="lesson">
+            <div class="ph lesson-photo" role="img" aria-label={l.title}>16:10</div>
             <span class="lesson-num num">{l.num}</span>
             <h3>{l.title}</h3>
             <p class="lesson-min num">≈ {l.min} {t.lessons.minutes}</p>
@@ -69,7 +76,7 @@ const lessons = t.lessons.items;
             )}
           </article>
         ))}
-        <p class="outro">{t.lessons.outro}</p>
+        <p class="outro outro-big">{t.lessons.outro}</p>
       </div>
     </div>
   </section>
@@ -91,7 +98,7 @@ const lessons = t.lessons.items;
       <div class="about">
         <div class="ph about-photo" role="img" aria-label={t.about.photoAlt}>3:4</div>
         <div>
-          <p class="about-text">{t.about.body}</p>
+          {t.about.body.map((b, i) => <p class={i === 0 ? 'about-text' : 'about-more'}>{b}</p>)}
           <a class="about-link" href={config.instagram} rel="noopener">{t.about.link}</a>
         </div>
       </div>
@@ -123,7 +130,7 @@ const lessons = t.lessons.items;
         <ul class="price-list">
           {t.price.includes.map((i) => <li>{i}</li>)}
         </ul>
-        <p class="price-num num">€{config.priceEur}</p>
+        <p class="price-num num"><s class="old">{p.old}</s> {p.now}</p>
         <div class="price-actions">
           <button class="btn btn-solid" type="button" data-pay>{price(t.price.pay)}</button>
         </div>
@@ -131,6 +138,7 @@ const lessons = t.lessons.items;
       </div>
     </div>
   </section>
+
 
   <section class="sec" id="faq" aria-labelledby="s-faq">
     <div class="wrap sec-grid">
@@ -150,22 +158,21 @@ const lessons = t.lessons.items;
     <div class="wrap foot-grid">
       <p class="foot-disc">{t.footer.disclaimer}</p>
       <div class="foot-cols">
-        <p>{t.footer.name}</p>
         <p>
           <a href={`mailto:${config.email}`}>{config.email}</a><br />
           <a href={config.instagram} rel="noopener">Instagram</a> · <a href={config.telegram} rel="noopener">Telegram</a>
         </p>
         <p>
-          <a href={lang === 'ru' ? '/terms' : '/en/terms'}>{t.footer.terms}</a><br />
-          <a href={lang === 'ru' ? '/privacy' : '/en/privacy'}>{t.footer.privacy}</a><br />
-          <a href={lang === 'ru' ? '/access' : '/en/access'}>{t.footer.lost}</a>
+          <a href={`/${lang}/terms`}>{t.footer.terms}</a><br />
+          <a href={`/${lang}/privacy`}>{t.footer.privacy}</a><br />
+          <a href={`/${lang}/access`}>{t.footer.lost}</a>
         </p>
       </div>
     </div>
   </footer>
 
   <div class="sticky" data-sticky>
-    <span class="sticky-price num">€{config.priceEur}</span>
+    <span class="sticky-price num"><s class="old">{p.old}</s> {p.now}</span>
     <button class="btn btn-solid" type="button" data-pay>{t.sticky.buy}</button>
   </div>
 
@@ -175,16 +182,16 @@ const lessons = t.lessons.items;
         <h2 id="pay-title">{t.pay.title}</h2>
         <button class="pay-close" type="button" data-pay-close aria-label={t.pay.close}></button>
       </div>
-      <p class="pay-price num">€{config.priceEur}</p>
+      <p class="pay-price num" data-pay-price data-eur={eur.now} data-eur-old={eur.old} data-rub={rub.now} data-rub-old={rub.old}><s class="old">{p.old}</s> <span>{p.now}</span></p>
       {lang === 'ru' ? (
         <fieldset class="pay-methods">
           <legend>{t.pay.method}</legend>
           <label class="pay-method">
-            <input type="radio" name="method" value="card" checked />
-            <span><b>{price(t.pay.card)}</b><small>{t.pay.cardNote}</small></span>
+            <input type="radio" name="method" value="card" checked={currency === 'eur'} />
+            <span><b>{t.pay.card.replace('{price}', eur.now)}</b><small>{t.pay.cardNote}</small></span>
           </label>
           <label class="pay-method">
-            <input type="radio" name="method" value="telegram" />
+            <input type="radio" name="method" value="telegram" checked={currency === 'rub'} />
             <span><b>{t.pay.tg}</b><small>{t.pay.tgNote}</small></span>
           </label>
         </fieldset>
@@ -196,8 +203,8 @@ const lessons = t.lessons.items;
         <input id="pay-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder={t.pay.emailPh} aria-describedby="pay-msg" />
       </div>
       <p class="pay-msg" id="pay-msg" role="alert" data-pay-msg data-error={t.pay.error} data-email-error={t.pay.emailError}></p>
-      <button class="btn btn-solid pay-submit" type="submit">{t.pay.submit} — €{config.priceEur}</button>
-      <p class="pay-terms">{t.pay.terms} <a href={lang === 'ru' ? '/terms' : '/en/terms'}>{t.pay.termsLink}</a>.</p>
+      <button class="btn btn-solid pay-submit" type="submit">{t.pay.submit}</button>
+      <p class="pay-terms">{t.pay.terms} <a href={`/${lang}/terms`}>{t.pay.termsLink}</a>.</p>
     </form>
   </dialog>
 </Layout>
@@ -219,7 +226,15 @@ const lessons = t.lessons.items;
     const msg = form.querySelector<HTMLElement>('[data-pay-msg]')!;
     const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const method = () => (new FormData(form).get('method') as string) || 'card';
-    const sync = () => { emailRow.hidden = method() !== 'card'; msg.textContent = ''; };
+    const priceEl = form.querySelector<HTMLElement>('[data-pay-price]')!;
+    const sync = () => {
+      const m = method();
+      emailRow.hidden = m !== 'card';
+      msg.textContent = '';
+      const d = priceEl.dataset;
+      priceEl.querySelector('s')!.textContent = m === 'card' ? d.eurOld! : d.rubOld!;
+      priceEl.querySelector('span')!.textContent = m === 'card' ? d.eur! : d.rub!;
+    };
     form.addEventListener('change', sync);
     document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', () => { sync(); dialog.showModal(); }));
     dialog.querySelector('[data-pay-close]')!.addEventListener('click', () => dialog.close());
@@ -289,18 +304,19 @@ const lessons = t.lessons.items;
     .hero-cta { display: block; }
   }
 
-  /* audience: list ruled like a table, 2x3 on desktop */
-  .cells { list-style: none; padding: 0; margin-top: 32px; border-top: 1px solid var(--line); }
-  .cells li { padding: 20px 0; border-bottom: 1px solid var(--line); }
-  @media (min-width: 700px) {
-    .cells { display: grid; grid-template-columns: 1fr 1fr; }
-    .cells li { padding: 24px 24px 24px 0; }
-    .cells li:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
-  }
+  /* audience: compact dash list */
+  .ticks { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 10px; max-width: 60ch; }
+  .ticks li { position: relative; padding-left: 28px; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 14px; height: 1px; background: var(--ink); }
   .outro { margin-top: 32px; font-weight: 500; max-width: 40ch; }
+  .outro-big {
+    margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--ink); max-width: 24ch;
+    font-size: clamp(26px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.01em;
+  }
 
   /* lessons */
   .lesson { padding: 40px 0; border-bottom: 1px solid var(--line); max-width: 64ch; }
+  .lesson-photo { aspect-ratio: 16 / 10; margin-bottom: 28px; }
   .lesson-num { display: block; font-size: clamp(48px, 7vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--cobalt); }
   .lesson h3 { margin-top: 20px; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
   .lesson-min { margin: 6px 0 16px; font-size: 15px; color: var(--muted); }
@@ -333,7 +349,9 @@ const lessons = t.lessons.items;
   .about { display: grid; gap: 28px; }
   .about-photo { aspect-ratio: 3 / 4; max-width: 360px; }
   .about-text { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; max-width: 34ch; }
+  .about-more { margin-top: 16px; max-width: 52ch; }
   .about-link { display: inline-block; margin-top: 20px; }
+
   @media (min-width: 700px) { .about { grid-template-columns: 5fr 7fr; gap: 48px; align-items: end; } }
 
   /* reviews rack */
@@ -353,6 +371,7 @@ const lessons = t.lessons.items;
   .price-card h3 { font-size: clamp(26px, 3vw, 34px); }
   .price-list { list-style: none; padding: 0; margin-top: 24px; border-top: 1px solid var(--line); }
   .price-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .old { color: var(--muted); font-size: 0.5em; font-weight: 400; text-decoration-thickness: 1px; }
   .price-num { margin-top: 32px; font-size: clamp(56px, 8vw, 88px); line-height: 1; letter-spacing: -0.02em; }
   .price-actions { display: grid; gap: 12px; margin-top: 28px; }
   @media (min-width: 700px) { .price-actions { grid-auto-flow: column; justify-content: start; } }
@@ -370,7 +389,7 @@ const lessons = t.lessons.items;
   .foot-grid { display: grid; gap: 32px; }
   .foot-disc { color: var(--ink); max-width: 48ch; }
   .foot-cols { display: grid; gap: 20px; }
-  @media (min-width: 700px) { .foot-cols { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 700px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
 
   /* payment dialog */
   .pay {
@@ -418,6 +437,7 @@ const lessons = t.lessons.items;
   }
   .sticky[hidden] { display: none; }
   .sticky-price { font-size: 26px; font-weight: 500; }
+  .sticky .old { color: rgb(255 255 255 / 0.55); }
   .sticky .btn { min-width: 180px; }
   @media (min-width: 900px) { .sticky { display: none; } }
 </style>

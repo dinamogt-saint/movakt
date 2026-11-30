@@ -11,7 +11,7 @@ export const POST: APIRoute = async ({ request }) => {
   const l = lang(body.lang);
   if (!EMAIL.test(email) || email.length > 254) return json({ error: 'invalid email' }, 400);
   const base = siteUrl(request);
-  const prefix = l === 'en' ? '/en' : '';
+  const prefix = `/${l}`;
 
   if (!env.STRIPE_SECRET_KEY) {
     // Mock checkout: localhost, or a preview deploy with ALLOW_MOCK_CHECKOUT=1. Remove that var before launch.

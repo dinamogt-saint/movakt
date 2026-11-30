@@ -17,7 +17,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="alternate" hreflang="ru" href={`${site}/`} />
+    <link rel="alternate" hreflang="ru" href={`${site}/ru`} />
     <link rel="alternate" hreflang="en" href={`${site}/en`} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

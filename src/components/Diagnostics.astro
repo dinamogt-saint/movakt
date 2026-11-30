@@ -1,0 +1,120 @@
+---
+// Posture check page (variant B from Claude Design + the dark sticky bar from C).
+import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+import type ru from '../content/ru.json';
+
+interface Props { t: typeof ru; lang: 'ru' | 'en' }
+const { t, lang } = Astro.props;
+const d = t.diag;
+const home = `/${lang}`;
+const price = `€${config.diagnosticsEur}`;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Layout lang={lang} title={d.metaTitle} description={d.metaDescription}>
+  <header class="head wrap">
+    <a class="logo" href={home}>MOVA<span class="logo-kt">KT</span></a>
+    <nav class="langs" aria-label={t.header.langLabel}>
+      <a href="/ru/diagnostics" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/diagnostics" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+    </nav>
+    <a class="back" href={home}>{d.back}</a>
+  </header>
+
+  <main class="wrap diag">
+    <div class="intro">
+      <h1>{d.title}</h1>
+      <p class="lead-text">{d.lead}</p>
+    </div>
+
+    <div class="card" data-card>
+      <dl class="facts">
+        {d.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+      </dl>
+      <p class="card-price num">{price}</p>
+      <a class="btn btn-solid" href={config.diagnosticsUrl} rel="noopener">{d.cta}</a>
+    </div>
+
+    <section class="how" aria-labelledby="how">
+      <h2 id="how">{d.howLabel}</h2>
+      <ol class="steps">
+        {d.steps.map((s, i) => <li><span class="step-num num" aria-hidden="true">{num(i)}</span><span>{s}</span></li>)}
+      </ol>
+      <p class="note">{d.note}</p>
+    </section>
+  </main>
+
+  <div class="bar" data-bar>
+    <span class="bar-price num">{price}</span>
+    <a class="btn" href={config.diagnosticsUrl} rel="noopener">{d.ctaShort}</a>
+  </div>
+
+  <footer class="foot wrap">
+    <a href={`mailto:${config.email}`}>{config.email}</a>
+    <a href={config.instagram} rel="noopener">Instagram</a>
+    <a href={config.telegram} rel="noopener">Telegram</a>
+  </footer>
+</Layout>
+
+<script>
+  // The bar stays out of the way while the card with the same button is on screen.
+  const bar = document.querySelector<HTMLElement>('[data-bar]');
+  const card = document.querySelector<HTMLElement>('[data-card]');
+  if (bar && card) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('is-off', e.isIntersecting)).observe(card);
+  }
+</script>
+
+<style>
+  .head { display: flex; align-items: center; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .langs { display: flex; gap: 6px; font-size: 13px; color: var(--muted); }
+  .langs a { text-decoration: none; }
+  .langs a[aria-current] { color: var(--ink); }
+  .back { margin-left: auto; font-size: 15px; }
+  @media (min-width: 900px) { .head { padding-block: 20px; } }
+
+  .diag { display: grid; gap: 24px; padding-block: 32px 48px; }
+  .diag h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -0.02em; max-width: 14ch; }
+  .lead-text { margin-top: 16px; max-width: 46ch; }
+
+  .card { background: var(--surface); padding: 24px 20px; display: grid; align-content: start; }
+  .facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #d5daec; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; text-align: right; }
+  .card-price { margin-top: 20px; font-size: 48px; line-height: 1; letter-spacing: -0.02em; }
+  .card .btn { margin-top: 20px; padding-inline: 12px; text-align: center; letter-spacing: 0.06em; }
+  .facts dt { white-space: nowrap; }
+
+  .how { margin-top: 16px; }
+  .how h2 { font-size: 15px; color: var(--muted); }
+  .steps { list-style: none; padding: 0; margin-top: 8px; }
+  .steps li { padding: 18px 0; border-bottom: 1px solid var(--line); max-width: 52ch; }
+  .step-num { display: block; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--cobalt); }
+  .steps li > span:last-child { display: block; margin-top: 10px; }
+  .note { margin-top: 24px; font-size: 13px; color: var(--muted); max-width: 52ch; }
+
+  @media (min-width: 900px) {
+    .diag { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; padding-block: 64px 96px; }
+    .card { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 32px; align-self: start; padding: 32px; }
+    .how { grid-column: 1; }
+  }
+
+  /* dark sticky bar (variant C): sticks to the bottom of the screen, rests above the footer */
+  .bar {
+    position: sticky; bottom: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: var(--ink); color: #ffffff;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .bar.is-off { opacity: 0; transform: translateY(100%); pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+  .bar-price { font-size: 26px; font-weight: 500; }
+  .bar .btn { min-width: 160px; background: #ffffff; color: var(--ink); border-color: #ffffff; }
+  .bar .btn:hover { background: transparent; color: #ffffff; }
+  .bar .btn:focus-visible { outline-color: #ffffff; }
+  @media (min-width: 900px) { .bar { display: none; } }
+
+  .foot { display: flex; flex-wrap: wrap; gap: 24px; padding-block: 32px 40px; font-size: 15px; color: var(--muted); }
+</style>

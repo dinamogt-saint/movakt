@@ -1,4 +1,5 @@
 ---
-import Access from '../components/Access.astro';
+// Old path: RU now lives under /ru.
+export const prerender = false;
+return Astro.redirect('/ru/access' + Astro.url.search, 301);
 ---
-<Access lang="ru" />

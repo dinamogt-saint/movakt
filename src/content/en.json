@@ -4,7 +4,7 @@
     "description": "3 recorded posture lessons, about 50 minutes, follow-along format. Katerina Khimicheva, posture coach. Lifetime access, no sign-up."
   },
   "header": {
-    "buy": "Buy — €{price}",
+    "buy": "Buy — {price}",
     "langLabel": "Language",
     "navLabel": "Sections",
     "nav": [
@@ -39,19 +39,19 @@
     "sub": "3 lessons you can repeat at home.",
     "cta": "Buy the lessons",
     "photoAlt": "Katerina Khimicheva",
-    "note": "Recorded, follow along. Lifetime access.",
+    "note": "Recorded, follow-along format. Lifetime access.",
     "listLabel": "Programme"
   },
   "audience": {
     "label": "who it's for",
-    "lead": "Whether you have worked on your posture before or are just starting, this programme will help most if:",
+    "lead": "Whether you have worked on your posture before or are just starting, this programme suits you if you:",
     "items": [
-      "You don't like how your body looks: slouching, rounded shoulders, a belly that sticks out",
-      "You have pain or tension in your back, neck, lower back or between the shoulder blades",
-      "You feel you don't really understand or sense your own body",
-      "You lack confidence and want to feel freer and more comfortable in your body",
-      "You don't know which exercises suit you and doubt whether you're doing them right",
-      "You've tried before, but without a clear plan you quickly lost motivation and stopped"
+      "Are unhappy with slouching, rounded shoulders or a belly that sticks out",
+      "Have pain or tension in your back, neck, lower back or between the shoulder blades",
+      "Don't really understand or sense your own body",
+      "Want to feel more confident and free in your body",
+      "Don't know which exercises suit you or whether you're doing them right",
+      "Have tried before, but gave up without a clear plan"
     ],
     "outro": "If you recognise yourself in even one of these, this programme is for you."
   },
@@ -66,7 +66,7 @@
         "title": "Hip and rib cage mobility",
         "min": 10,
         "body": [
-          "Hip mobility is the basis of posture work. It supports the pelvic area and eases pain and stiffness in the lower back.",
+          "Hip mobility is the basis of posture work. It supports the pelvic area and eases pain and stiffness in the lower back. It also helps reduce puffiness, saddlebags and cellulite, and makes the glutes more defined and rounded.",
           "Rib cage mobility helps if you feel tightness or stiffness in your upper back, back and neck. Breathing and movement both become freer."
         ],
         "short": "Hip and rib cage mobility"
@@ -116,13 +116,18 @@
       },
       {
         "title": "Equipment optional",
-        "text": "2–3 kg dumbbells or 2 water bottles, 2 sticks or mops. You can do without them too."
+        "text": "2–3 kg dumbbells or 2 water bottles, plus 2 sticks up to shoulder height (paint roller extension poles, mops, skis, ski poles, shovel handles, anything works). You can do without them too."
       }
     ]
   },
   "about": {
     "label": "about me",
-    "body": "I'm Katerina, a posture coach based in Riga. For [N] years I've been helping women straighten up without exhausting workouts. [Education or certificates.] These 3 lessons are the foundation I start with for every client.",
+    "body": [
+      "I'm Katerina, a posture coach and the founder of MOVA.",
+      "I started the first group posture classes in Riga and have helped more than 200 women in studio and online sessions.",
+      "My approach is built on mindful movement, an understanding of body mechanics and each person's individual needs.",
+      "My goal is to show that a beautiful, strong and functional body can be built without exhausting workouts, strict diets or fighting yourself. Through understanding your body and working with it properly."
+    ],
     "link": "Instagram @kate.himicheva",
     "photoAlt": "Katerina during a session"
   },
@@ -141,8 +146,60 @@
       "Holding it under load — 15 min",
       "Lifetime access on any device"
     ],
-    "pay": "Pay — €{price}",
+    "pay": "Pay — {price}",
     "note": "Your access link arrives by email right after payment."
+  },
+  "diag": {
+    "metaTitle": "Posture check on Zoom — €50 | MOVA",
+    "metaDescription": "An online posture check with Katerina Khimicheva: 30–60 minutes on Zoom, the causes of your problems, what to work on and recorded workouts for your goal.",
+    "back": "3 posture lessons",
+    "title": "Want to understand your body better?",
+    "lead": "The three lessons give you the foundation. But every body has its own imbalances. In a posture check we look at your posture and find where you personally should start.",
+    "facts": [
+      {
+        "k": "Format",
+        "v": "Zoom, one to one"
+      },
+      {
+        "k": "Length",
+        "v": "30–60 minutes"
+      },
+      {
+        "k": "Afterwards",
+        "v": "recorded workouts"
+      }
+    ],
+    "cta": "Book a posture check",
+    "ctaShort": "Book",
+    "howLabel": "How it works",
+    "steps": [
+      "We meet on Zoom for 30–60 minutes.",
+      "We talk through your complaints, health and goals.",
+      "I assess your posture.",
+      "We find the causes of the problems and the main areas to work on.",
+      "I pick a few of my recorded workouts that introduce my approach and help with your goal. You get them right after the session."
+    ],
+    "note": "A posture check doesn't replace a doctor's consultation. If you have acute or unexplained pain, see a specialist first."
+  },
+  "course": {
+    "label": "MOVA course",
+    "title": "Next MOVA intake: join the waitlist",
+    "includesLabel": "Inside the course (4 weeks)",
+    "items": [
+      "3 corrective strength workouts a week: back, glutes, core and full body",
+      "Breathing and pelvic floor routines",
+      "Myofascial release routines to relax the muscles",
+      "Hip and chest mobility",
+      "A talk on nutrition and discipline",
+      "Weekly audio podcasts",
+      "A talk with a psychologist: \"Loving your body starts in your head\"",
+      "Detailed technique review, my feedback and direct messages 24/7",
+      "A group chat with all participants"
+    ],
+    "next": "Next intake: January.",
+    "preorder": "People on the waitlist hear about the start first and get the best price.",
+    "cta": "Join the waitlist",
+    "note": "Joining the waitlist is free and doesn't commit you to anything."
   },
   "pay": {
     "title": "3 posture lessons",
@@ -184,22 +241,21 @@
         "a": "Many people feel better, but the lessons don't replace a doctor. If your pain is acute or unexplained, see a specialist first."
       },
       {
+        "q": "Can I do this with disc protrusions, hernias or scoliosis?",
+        "a": "Yes, as long as they are not in an acute stage and your doctor has cleared you for exercise."
+      },
+      {
         "q": "How do I get access?",
         "a": "Right after payment, on the page and by email."
       },
       {
         "q": "How long do I have access?",
         "a": "Forever, on any device: phone or computer."
-      },
-      {
-        "q": "Can I get a refund?",
-        "a": "[Wording to be approved by Katerina and matched to the terms of sale.]"
       }
     ]
   },
   "footer": {
     "disclaimer": "These materials are for educational purposes and do not replace medical advice.",
-    "name": "Katerina Khimicheva",
     "terms": "Terms of sale",
     "privacy": "Privacy",
     "lost": "Lost your lesson link?",

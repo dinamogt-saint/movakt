@@ -1,5 +1,10 @@
 ---
 import Landing from '../../components/Landing.astro';
 import t from '../../content/en.json';
+import { currencyFor, type Currency } from '../../config';
+// Server-rendered so the currency follows the visitor's country (?cur=rub|eur overrides, for testing).
+export const prerender = false;
+const q = Astro.url.searchParams.get('cur');
+const currency: Currency = q === 'rub' || q === 'eur' ? q : currencyFor(Astro.request);
 ---
-<Landing t={t} lang="en" />
+<Landing t={t} lang="en" currency={currency} />
