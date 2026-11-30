@@ -13,6 +13,7 @@ const rub = prices('rub');
 const price = (s: string) => s.replace('{price}', p.now);
 const home = `/${lang}`;
 const lessons = t.lessons.items;
+const diagHref = `/${lang}/diagnostics`;
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <header class="head wrap">
@@ -22,11 +23,38 @@ const lessons = t.lessons.items;
       <span aria-hidden="true">/</span>
       <a href="/en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
     </nav>
+    <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog">
+      <svg aria-hidden="true" width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h18M0 6h18M0 11h18" /></svg>
+      {t.header.menu}
+    </button>
     <button class="btn btn-line btn-sm head-buy" type="button" data-pay>{price(t.header.buy)}</button>
     <nav class="nav" aria-label={t.header.navLabel}>
       {t.header.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <span class="nav-rule" aria-hidden="true"></span>
+      <a class="nav-page" href={diagHref}>{t.header.diag}</a>
+      <a class="nav-page" href={config.waitlistUrl} rel="noopener">{t.header.course}</a>
     </nav>
   </header>
+
+  <dialog class="sheet" data-menu aria-label={t.header.navLabel}>
+    <div class="sheet-head">
+      <a class="logo" href={home}>MOVA<span class="logo-kt">KT</span></a>
+      <nav class="langs" aria-label={t.header.langLabel}>
+        <a href="/ru" aria-current={lang === 'ru' ? 'true' : undefined}>RU</a>
+        <span aria-hidden="true">/</span>
+        <a href="/en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      </nav>
+      <button class="sheet-close" type="button" data-menu-close aria-label={t.header.close}></button>
+    </div>
+    <nav class="sheet-nav" aria-label={t.header.navLabel}>
+      {t.header.nav.map((n) => <a href={n.href} data-menu-close>{n.label}</a>)}
+    </nav>
+    <div class="sheet-more">
+      <span>{t.header.more}</span>
+      <a href={diagHref}><span>{t.next.diagTitle}</span><span class="num">€{config.diagnosticsEur}</span></a>
+      <a href={config.waitlistUrl} rel="noopener"><span>{t.next.courseTitle}</span><span>{t.next.when.toLowerCase()}</span></a>
+    </div>
+  </dialog>
 
   <section class="hero wrap" id="top">
     <div class="ph hero-photo" role="img" aria-label={t.hero.photoAlt}>4:5</div>
@@ -154,6 +182,26 @@ const lessons = t.lessons.items;
     </div>
   </section>
 
+  <section class="sec" id="next" aria-labelledby="s-next">
+    <div class="wrap sec-grid">
+      <h2 class="label" id="s-next">/ {t.next.label} /</h2>
+      <div class="next">
+        <div class="next-card">
+          <h3>{t.next.diagTitle}</h3>
+          <p>{t.next.diagText}</p>
+          <p class="next-big num">€{config.diagnosticsEur}</p>
+          <a class="btn btn-line" href={diagHref}>{t.next.more}</a>
+        </div>
+        <div class="next-card">
+          <h3>{t.next.courseTitle}</h3>
+          <p>{t.next.courseText}</p>
+          <p class="next-big">{t.next.when}</p>
+          <a class="btn btn-line" href={config.waitlistUrl} rel="noopener">{t.next.join}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="foot" id="contacts">
     <div class="wrap foot-grid">
       <p class="foot-disc">{t.footer.disclaimer}</p>
@@ -210,6 +258,11 @@ const lessons = t.lessons.items;
 </Layout>
 
 <script>
+  // Phone menu sheet; section links close it so the page scrolls to the anchor.
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
+  menu?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => menu.close()));
+
   // Sticky buy bar: always on (mobile only via CSS), hidden while the price block is visible.
   const bar = document.querySelector<HTMLElement>('[data-sticky]');
   const priceSec = document.getElementById('price');
@@ -280,11 +333,49 @@ const lessons = t.lessons.items;
   .nav::-webkit-scrollbar { display: none; }
   .nav a { text-decoration: none; white-space: nowrap; }
   .nav a:hover { color: var(--muted); }
-  @media (min-width: 900px) {
-    .head { flex-wrap: nowrap; padding-block: 20px; }
-    .nav { order: 0; flex: 0 1 auto; margin-left: auto; gap: 28px; }
-    .head-buy { margin-left: 28px; order: 1; }
+  .nav-rule { width: 1px; height: 20px; background: var(--line); align-self: center; }
+  .nav .nav-page { text-decoration: underline; }
+
+  /* phone: the section row turns into a «Меню» button + sheet */
+  .menu-btn {
+    margin-left: auto; min-height: 44px; padding: 0 8px; border: 0; background: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; font: 500 15px var(--font); color: inherit;
   }
+  .head-buy { margin-left: 0; }
+  @media (max-width: 899px) {
+    .head { flex-wrap: nowrap; }
+    .head > .langs, .nav { display: none; }
+  }
+  @media (min-width: 900px) {
+    .menu-btn { display: none; }
+    .head { flex-wrap: nowrap; padding-block: 20px; }
+    .nav { order: 0; flex: 0 1 auto; margin-left: auto; gap: 24px; }
+    .head-buy { margin-left: 24px; order: 1; }
+  }
+
+  .sheet {
+    margin: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0;
+    background: var(--bg); color: var(--ink);
+  }
+  .sheet::backdrop { background: var(--bg); }
+  .sheet-head {
+    display: flex; align-items: center; gap: 14px; padding: 10px var(--gutter); border-bottom: 1px solid var(--line);
+  }
+  .sheet-close { position: relative; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: inherit; }
+  .sheet-close::before, .sheet-close::after {
+    content: ''; position: absolute; left: 12px; top: 21px; width: 20px; height: 1px; background: currentColor; transform: rotate(45deg);
+  }
+  .sheet-close::after { transform: rotate(-45deg); }
+  .sheet-nav { display: flex; flex-direction: column; padding: 8px var(--gutter) 0; font-size: 24px; font-weight: 500; }
+  .sheet-nav a { text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sheet-nav a::first-letter { text-transform: uppercase; }
+  .sheet-more { display: flex; flex-direction: column; margin-top: 28px; padding: 0 var(--gutter) 32px; }
+  .sheet-more > span { font-size: 13px; color: var(--muted); }
+  .sheet-more a {
+    display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line);
+    text-decoration: none; font-size: 18px; font-weight: 500;
+  }
+  .sheet-more a span + span { color: var(--muted); font-weight: 400; }
 
   /* hero: photo, headline, the programme as ruled rows */
   .hero { display: grid; gap: 24px; padding-block: 16px 64px; }
@@ -382,6 +473,17 @@ const lessons = t.lessons.items;
   .faq details { border-bottom: 1px solid var(--line); }
   .faq summary { padding-block: 20px; }
   .faq p { padding: 0 32px 24px 0; max-width: 64ch; }
+
+  /* what's next: two offer cards before the footer */
+  .next { display: grid; gap: 16px; }
+  @media (min-width: 700px) { .next { grid-template-columns: 1fr 1fr; } }
+  .next-card { background: var(--surface); padding: 24px 20px; display: flex; flex-direction: column; }
+  @media (min-width: 700px) { .next-card { padding: 32px; } }
+  .next-card h3 { font-size: clamp(24px, 2.6vw, 28px); }
+  .next-card p { margin-top: 10px; }
+  .next-card .next-big { margin-top: 20px; font-size: clamp(36px, 4vw, 44px); line-height: 1; letter-spacing: -0.02em; }
+  .next-card .btn { margin-top: auto; }
+  .next-card .next-big + .btn { margin-top: 20px; }
 
   /* footer */
   .foot { border-top: 1px solid var(--line); color: var(--muted); padding: 56px 0 120px; font-size: 15px; }

@@ -27,12 +27,13 @@
       {
         "href": "#faq",
         "label": "faq"
-      },
-      {
-        "href": "#contacts",
-        "label": "contacts"
       }
-    ]
+    ],
+    "menu": "Menu",
+    "close": "Close menu",
+    "more": "More from Katerina",
+    "diag": "Posture check",
+    "course": "MOVA course"
   },
   "hero": {
     "title": "First steps to better posture",
@@ -253,6 +254,16 @@
         "a": "Forever, on any device: phone or computer."
       }
     ]
+  },
+  "next": {
+    "label": "what's next",
+    "diagTitle": "Posture check",
+    "diagText": "A 30–60 minute Zoom session. We find where you personally should start.",
+    "courseTitle": "MOVA course",
+    "courseText": "4 weeks of workouts, talks and support. Join the waitlist.",
+    "when": "January",
+    "more": "Learn more",
+    "join": "Join the waitlist"
   },
   "footer": {
     "disclaimer": "These materials are for educational purposes and do not replace medical advice.",
