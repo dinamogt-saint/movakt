@@ -4,7 +4,9 @@ export const config = {
   priceEurOld: 18, // shown crossed out
   priceRub: 990, // Tribute product price (set the same in Tribute)
   priceRubOld: 1800, // shown crossed out
-  tributeUrl: 'https://web.tribute.tg/p/IMW', // TODO: confirm this is the live product, not the example
+  tributeUrl: 'https://web.tribute.tg/p/LNb',
+  // Katya's Stripe Payment Link; used once STRIPE_WEBHOOK_SECRET is set (the webhook is what grants access).
+  stripePaymentLink: 'https://buy.stripe.com/fZu5kwbsn9Qv89UgOufUQ04',
   // Visitors from these countries see roubles and pay via Tribute by default.
   rubCountries: ['RU', 'BY'],
   diagnosticsEur: 50,

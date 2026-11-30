@@ -11,6 +11,7 @@ interface Session {
   customer_details?: { email?: string };
   customer_email?: string;
   metadata?: { lang?: string };
+  client_reference_id?: string | null;
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -26,7 +27,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (s.payment_status !== 'paid') return json({ received: true });
 
   const email = (s.customer_details?.email ?? s.customer_email ?? '').toLowerCase() || null;
-  const l = lang(s.metadata?.lang);
+  const l = lang(s.metadata?.lang ?? s.client_reference_id);
   const { token, created } = await recordPurchase({ source: 'stripe', externalId: s.id, email, amount: s.amount_total, currency: s.currency, lang: l });
   // Only the first delivery sends the email; Stripe retries must not duplicate it.
   if (created && email) await sendAccessEmail({ email, lang: l, link: watchUrl(siteUrl(request), token) });

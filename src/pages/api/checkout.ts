@@ -13,6 +13,15 @@ export const POST: APIRoute = async ({ request }) => {
   const base = siteUrl(request);
   const prefix = `/${l}`;
 
+  if (!env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET && config.stripePaymentLink) {
+    // Payment Link: Stripe collects the card, the webhook records the purchase; client_reference_id carries the language.
+    const link = new URL(config.stripePaymentLink);
+    link.searchParams.set('prefilled_email', email);
+    link.searchParams.set('locale', l);
+    link.searchParams.set('client_reference_id', l);
+    return json({ url: link.toString() });
+  }
+
   if (!env.STRIPE_SECRET_KEY) {
     // Mock checkout: localhost, or a preview deploy with ALLOW_MOCK_CHECKOUT=1. Remove that var before launch.
     const host = new URL(request.url).hostname;

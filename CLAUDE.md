@@ -17,4 +17,7 @@ Landing + sales site for Katerina's 3-lesson posture mini-course. Full spec: doc
 - No RESEND_API_KEY → emails go to the dev log. No BUNNY_* → video placeholders on /watch.
 - Signature test: `node --experimental-strip-types src/lib/stripe-sig.test.ts`.
 - Deploy: `npx astro build && npx wrangler deploy` → https://movakt.dmrozenbergs.workers.dev. Remote D1 migrations: `npx wrangler d1 migrations apply movakt --remote`.
+- Card payments: with STRIPE_WEBHOOK_SECRET set (and no STRIPE_SECRET_KEY) the dialog sends buyers to Katya's Stripe Payment Link (config.stripePaymentLink) with prefilled email, locale and client_reference_id=lang; the webhook grants access. In Stripe: webhook → /api/stripe-webhook (checkout.session.completed, checkout.session.async_payment_succeeded); Payment Link after-payment redirect → <site>/thanks?session_id={CHECKOUT_SESSION_ID}.
+- Tribute (RU): one shared access link /watch/<TRIBUTE_SHARED_TOKEN> goes into the product's after-purchase message. Rotate the secret to cut off a leaked link.
+- Videos: YOUTUBE_VIDEO_IDS (unlisted, secret) until Bunny is configured.
 - Preview has `ALLOW_MOCK_CHECKOUT=1` in wrangler.jsonc vars (free mock checkout). Delete it before launch.

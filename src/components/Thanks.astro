@@ -8,7 +8,7 @@ const t = (lang === 'en' ? en : ru).thanks;
 const prefix = `/${lang}`;
 ---
 <Shell lang={lang} title={t.title} noindex>
-  <div class="box" data-thanks data-ready={t.ready} data-slow={t.slow}>
+  <div class="box" data-thanks data-lang={lang} data-ready={t.ready} data-slow={t.slow}>
     <h1>{t.title}</h1>
     <p class="msg" data-msg aria-live="polite">{t.waiting}</p>
     <a class="btn btn-solid" data-open hidden href="#">{t.open}</a>
@@ -27,6 +27,8 @@ const prefix = `/${lang}`;
     try {
       const r = await fetch(`/api/session-status?session_id=${encodeURIComponent(id)}`);
       const d = await r.json();
+      // Stripe's Payment Link has one return URL (/thanks → /ru/thanks); send EN buyers to their page.
+      if (d.status === 'ready' && d.lang && d.lang !== box.dataset.lang) { location.replace(`/${d.lang}/thanks${location.search}`); return; }
       if (d.status === 'ready') { msg.textContent = box.dataset.ready!; open.href = d.url; open.hidden = false; return; }
     } catch {}
     if (++tries >= 10) { msg.textContent = box.dataset.slow!; return; }
