@@ -182,6 +182,29 @@
     ],
     "note": "A posture check doesn't replace a doctor's consultation. If you have acute or unexplained pain, see a specialist first."
   },
+  "lead": {
+    "diagnostics": {
+      "title": "Book a posture check",
+      "sub": "Leave your contacts and Katerina will message you to agree a time for the Zoom session. Price: €50."
+    },
+    "course": {
+      "title": "MOVA course waitlist",
+      "sub": "The next intake starts in January. People on the waitlist hear about the start first and get the best price. Joining is free and doesn't commit you to anything."
+    },
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "telegram": "Telegram",
+    "telegramHint": "Optional. Username without @, e.g. katerinahim — the quickest way to reach you.",
+    "submit": "Send",
+    "sending": "Sending…",
+    "done": "Thank you! Your request is in. Katerina will get in touch in the next few days.",
+    "error": "Couldn't send. Check the fields and try again.",
+    "invalid": "Please fill in your first name, last name and email. Telegram usernames use Latin letters, digits and _.",
+    "limited": "Too many requests from one address. Try again in an hour.",
+    "privacy": "We only use these details to get in touch with you.",
+    "back": "Back to the main page"
+  },
   "course": {
     "label": "MOVA course",
     "title": "Next MOVA intake: join the waitlist",

@@ -14,6 +14,7 @@ const price = (s: string) => s.replace('{price}', p.now);
 const home = `/${lang}`;
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
+const waitHref = `/${lang}/waitlist`;
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <header class="head wrap">
@@ -32,7 +33,7 @@ const diagHref = `/${lang}/diagnostics`;
       {t.header.nav.map((n) => <a href={n.href}>{n.label}</a>)}
       <span class="nav-rule" aria-hidden="true"></span>
       <a class="nav-page" href={diagHref}>{t.header.diag}</a>
-      <a class="nav-page" href={config.waitlistUrl} rel="noopener">{t.header.course}</a>
+      <a class="nav-page" href={waitHref}>{t.header.course}</a>
     </nav>
   </header>
 
@@ -52,7 +53,7 @@ const diagHref = `/${lang}/diagnostics`;
     <div class="sheet-more">
       <span>{t.header.more}</span>
       <a href={diagHref}><span>{t.next.diagTitle}</span><span class="num">€{config.diagnosticsEur}</span></a>
-      <a href={config.waitlistUrl} rel="noopener"><span>{t.next.courseTitle}</span><span>{t.next.when.toLowerCase()}</span></a>
+      <a href={waitHref}><span>{t.next.courseTitle}</span><span>{t.next.when.toLowerCase()}</span></a>
     </div>
   </dialog>
 
@@ -196,7 +197,7 @@ const diagHref = `/${lang}/diagnostics`;
           <h3>{t.next.courseTitle}</h3>
           <p>{t.next.courseText}</p>
           <p class="next-big">{t.next.when}</p>
-          <a class="btn btn-line" href={config.waitlistUrl} rel="noopener">{t.next.join}</a>
+          <a class="btn btn-line" href={waitHref}>{t.next.join}</a>
         </div>
       </div>
     </div>

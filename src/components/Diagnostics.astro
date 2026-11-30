@@ -9,6 +9,7 @@ const { t, lang } = Astro.props;
 const d = t.diag;
 const home = `/${lang}`;
 const price = `€${config.diagnosticsEur}`;
+const bookHref = `/${lang}/book`;
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Layout lang={lang} title={d.metaTitle} description={d.metaDescription}>
@@ -33,7 +34,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         {d.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
       </dl>
       <p class="card-price num">{price}</p>
-      <a class="btn btn-solid" href={config.diagnosticsUrl} rel="noopener">{d.cta}</a>
+      <a class="btn btn-solid" href={bookHref}>{d.cta}</a>
     </div>
 
     <section class="how" aria-labelledby="how">
@@ -47,7 +48,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
   <div class="bar" data-bar>
     <span class="bar-price num">{price}</span>
-    <a class="btn" href={config.diagnosticsUrl} rel="noopener">{d.ctaShort}</a>
+    <a class="btn" href={bookHref}>{d.ctaShort}</a>
   </div>
 
   <footer class="foot wrap">

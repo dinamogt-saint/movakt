@@ -10,9 +10,6 @@ export const config = {
   // Visitors from these countries see roubles and pay via Tribute by default.
   rubCountries: ['RU', 'BY'],
   diagnosticsEur: 50,
-  // shortcut: both buttons open Katya's Telegram; swap for a booking page / waitlist form when they exist.
-  diagnosticsUrl: 'https://t.me/katerinahim',
-  waitlistUrl: 'https://t.me/katerinahim',
   instagram: 'https://www.instagram.com/kate.himicheva/',
   telegram: 'https://t.me/katerinahim',
   email: 'hello@movakate.com', // placeholder until support contact is confirmed
