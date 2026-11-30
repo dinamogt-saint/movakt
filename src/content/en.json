@@ -220,7 +220,7 @@
     "lastName": "Last name",
     "email": "Email",
     "telegram": "Telegram",
-    "telegramHint": "Optional. Username without @, e.g. katerinahim — the quickest way to reach you.",
+    "telegramHint": "Optional. Username without @, e.g. jane_doe — the quickest way to reach you.",
     "submit": "Send",
     "sending": "Sending…",
     "done": "Thank you! Your request is in. Katerina will get in touch in the next few days.",
