@@ -207,29 +207,6 @@
     ],
     "note": "A posture check doesn't replace a doctor's consultation. If you have acute or unexplained pain, see a specialist first."
   },
-  "lead": {
-    "diagnostics": {
-      "title": "Book a posture check",
-      "sub": "Leave your contacts and Katerina will message you to agree a time for the Zoom session. Price: €50."
-    },
-    "course": {
-      "title": "MOVA course waitlist",
-      "sub": "The next intake starts in January. People on the waitlist hear about the start first and get the best price. Joining is free and doesn't commit you to anything."
-    },
-    "firstName": "First name",
-    "lastName": "Last name",
-    "email": "Email",
-    "telegram": "Telegram",
-    "telegramHint": "Optional. Username without @, e.g. jane_doe — the quickest way to reach you.",
-    "submit": "Send",
-    "sending": "Sending…",
-    "done": "Thank you! Your request is in. Katerina will get in touch in the next few days.",
-    "error": "Couldn't send. Check the fields and try again.",
-    "invalid": "Please fill in your first name, last name and email. Telegram usernames use Latin letters, digits and _.",
-    "limited": "Too many requests from one address. Try again in an hour.",
-    "privacy": "We only use these details to get in touch with you.",
-    "back": "Back to the main page"
-  },
   "course": {
     "label": "MOVA course",
     "title": "Next MOVA intake: join the waitlist",
@@ -308,10 +285,10 @@
     "diagTitle": "Posture check",
     "diagText": "A 30–60 minute Zoom session. We find where you personally should start.",
     "courseTitle": "MOVA course",
-    "courseText": "4 weeks of workouts, talks and support. Join the waitlist.",
+    "courseText": "4 weeks of workouts, talks and support. Pre-sign-up in the Telegram channel.",
     "when": "January",
     "more": "Learn more",
-    "join": "Join the waitlist"
+    "join": "Join the channel"
   },
   "footer": {
     "disclaimer": "These materials are for educational purposes and do not replace medical advice.",
@@ -446,14 +423,13 @@
         "p": [
           "When you pay by card: the email your lesson link goes to, and the amount and time of payment. Only Stripe receives your card details; we never see them.",
           "When you pay through Tribute: we receive none of your data; Tribute sends your lesson link in Telegram.",
-          "When you sign up for a posture check or the course waitlist: your first and last name, email and, if you add it, your Telegram username.",
-          "Technical data: your IP address when you send a form, to limit spam. The site remembers your chosen currency (€ or ₽) in your browser. We use no advertising or analytics cookies."
+          "Technical data: your IP address when you ask for the lesson link again, to limit spam. The site remembers your chosen currency (€ or ₽) in your browser. We use no advertising or analytics cookies."
         ]
       },
       {
         "h": "Why",
         "p": [
-          "To give you access to the lessons and send you the link, to reply to your sign-up, to protect the forms from spam and to keep sales records. Legal bases: performing your purchase, your request, our legitimate interest in protecting the site, and legal accounting duties."
+          "To give you access to the lessons and send you the link, to protect the site from spam and to keep sales records. Legal bases: performing your purchase, our legitimate interest in protecting the site, and legal accounting duties."
         ]
       },
       {

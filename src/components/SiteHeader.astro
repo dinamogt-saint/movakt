@@ -16,7 +16,7 @@ const { t, lang, landing = false, currency = 'eur', paths = { ru: '/ru', en: '/e
 const home = `/${lang}`;
 const at = (hash: string) => (landing ? hash : `${home}${hash}`);
 const diagHref = `/${lang}/diagnostics`;
-const waitHref = `/${lang}/waitlist`;
+const waitHref = config.courseChannel;
 const buy = t.header.buy.split('{price}');
 ---
 <script is:inline define:vars={{ serverCur: currency }}>

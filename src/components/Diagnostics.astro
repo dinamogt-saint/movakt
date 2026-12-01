@@ -10,7 +10,7 @@ interface Props { t: typeof ru; lang: 'ru' | 'en' }
 const { t, lang } = Astro.props;
 const d = t.diag;
 const price = `€${config.diagnosticsEur}`;
-const bookHref = `/${lang}/book`;
+const bookHref = config.diagnosticsChat;
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <Layout lang={lang} title={d.metaTitle} description={d.metaDescription}>

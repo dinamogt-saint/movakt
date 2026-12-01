@@ -19,9 +19,6 @@ export interface Env {
   YOUTUBE_VIDEO_IDS?: string;
   TRIBUTE_SHARED_TOKEN?: string;
   ALLOW_MOCK_CHECKOUT?: string;
-  ADMIN_PASSWORD?: string;
-  TELEGRAM_BOT_TOKEN?: string; // new-lead pings; both unset → no ping
-  TELEGRAM_CHAT_ID?: string;
 }
 export const env = cfEnv as unknown as Env;
 export const lang = (v: unknown): Lang => (v === 'en' ? 'en' : 'ru');

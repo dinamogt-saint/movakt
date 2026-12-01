@@ -10,6 +10,9 @@ export const config = {
   // Visitors from these countries see roubles and pay via Tribute by default.
   rubCountries: ['RU', 'BY'],
   diagnosticsEur: 50,
+  // sign-ups go straight to Telegram: a chat with Katya with the message prefilled, and the course pre-sign-up channel
+  diagnosticsChat: 'https://t.me/m/Jesi5SlTNTlk',
+  courseChannel: 'https://t.me/+MEPYbXfRhWxhODI0',
   instagram: 'https://www.instagram.com/kate.himicheva/',
   telegram: 'https://t.me/katerinahim',
   email: 'hello@movakate.com', // placeholder until support contact is confirmed

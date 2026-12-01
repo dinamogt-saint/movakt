@@ -17,7 +17,7 @@ const rub = prices('rub');
 const split = (s: string) => s.split('{price}');
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
-const waitHref = `/${lang}/waitlist`;
+const waitHref = config.courseChannel;
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <SiteHeader t={t} lang={lang} currency={currency} landing />

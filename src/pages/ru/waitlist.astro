@@ -1,4 +1,6 @@
 ---
-import LeadForm from '../../components/LeadForm.astro';
+// The sign-up form moved to Telegram; old links forward there.
+import { config } from '../../config';
+export const prerender = false;
+return Astro.redirect(config.courseChannel, 302);
 ---
-<LeadForm lang="ru" type="course" />
