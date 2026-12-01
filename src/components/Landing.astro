@@ -368,7 +368,9 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
   }
   .drift-row { display: flex; width: max-content; animation: drift 90s linear infinite; }
   .drift-row-2 { animation-duration: 110s; animation-direction: reverse; }
-  .drift:hover .drift-row, .drift:focus-within .drift-row, .drift:focus .drift-row { animation-play-state: paused; }
+  /* pause for a mouse or keyboard only: on phones a tap leaves :hover/:focus stuck and the wall would stop for good */
+  @media (hover: hover) { .drift:hover .drift-row { animation-play-state: paused; } }
+  .drift:focus-visible .drift-row { animation-play-state: paused; }
   @keyframes drift { to { transform: translateX(-50%); } }
   .drift-track { list-style: none; margin: 0; padding: 0 8px; display: flex; align-items: flex-start; gap: 16px; }
   .bubble {
@@ -377,6 +379,13 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
   }
   .bubble-name { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--cobalt); }
   .bubble-src { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-align: right; }
+  @media (max-width: 699px) {
+    .drift { gap: 12px; }
+    .drift-track { gap: 12px; }
+    .bubble { width: min(62vw, 250px); padding: 12px 14px 8px; font-size: 14px; line-height: 1.45; }
+    .bubble-name { font-size: 13px; }
+    .bubble-src { font-size: 11px; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .drift { overflow-x: auto; mask-image: none; padding-inline: var(--gutter); }
     .drift-row { animation: none; }
