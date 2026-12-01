@@ -1,0 +1,33 @@
+---
+// Terms of sale, RU/EN. Copy lives in content json under `terms`; {email} becomes a mailto link.
+import Shell from './Shell.astro';
+import { config } from '../config';
+import ru from '../content/ru.json';
+import en from '../content/en.json';
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = (lang === 'en' ? en : ru).terms;
+const parts = (p: string) => p.split('{email}');
+---
+<Shell lang={lang} title={t.metaTitle} paths={{ ru: '/ru/terms', en: '/en/terms' }}>
+  <article class="legal">
+    <h1>{t.title}</h1>
+    <p class="updated">{t.updated}</p>
+    {t.sections.map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.p.map((p) => (
+          <p>{parts(p).map((chunk, i) => (i === 0 ? chunk : <><a href={`mailto:${config.email}`}>{config.email}</a>{chunk}</>))}</p>
+        ))}
+      </section>
+    ))}
+  </article>
+</Shell>
+<style>
+  .legal { max-width: 68ch; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
+  .updated { margin-top: 12px; color: var(--muted); font-size: 15px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 20px; font-weight: 600; }
+  section p { margin-top: 12px; }
+</style>

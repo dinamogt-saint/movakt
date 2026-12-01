@@ -369,5 +369,65 @@
     "lead": "The link may be outdated or have a typo.",
     "home": "Home",
     "access": "Lost your lesson link?"
+  },
+  "terms": {
+    "metaTitle": "Terms of sale",
+    "title": "Terms of sale",
+    "updated": "Version of 1 December 2026",
+    "sections": [
+      {
+        "h": "Seller",
+        "p": [
+          "The mini-course “First steps to better posture” is sold by Katerina Khimicheva, posture coach, Riga, Latvia. For any questions, write to {email}."
+        ]
+      },
+      {
+        "h": "What you buy",
+        "p": [
+          "Access to three recorded follow-along lessons (about 50 minutes in total). The lessons open through a personal link on this website; access does not expire and no account is needed.",
+          "The price is the one shown on the website and in the payment window at the moment of purchase."
+        ]
+      },
+      {
+        "h": "Payment",
+        "p": [
+          "Card payments (Visa, Mastercard, Apple Pay, Google Pay) are processed by Stripe; your lesson link is sent to the email you enter.",
+          "Rouble payments are processed by Tribute in Telegram; your lesson link arrives in a message from Tribute, and Tribute's own terms also apply.",
+          "We never see or store your card details."
+        ]
+      },
+      {
+        "h": "Access",
+        "p": [
+          "Your lesson link is personal. Please don't publish it or share it: if a link becomes public, we may switch it off and send you a new one.",
+          "If you lose the link, request it again on the “Lost your lesson link?” page or write to {email}."
+        ]
+      },
+      {
+        "h": "Refunds",
+        "p": [
+          "The lessons are digital content and open right after payment. By buying, you ask for immediate access and agree that you lose the 14-day right of withdrawal once access is given.",
+          "If the lessons don't open or play because of a problem on our side that we can't fix, we will refund you. Write to {email} within 14 days of payment."
+        ]
+      },
+      {
+        "h": "Health",
+        "p": [
+          "The lessons are educational and are not a medical service. If you have pain, injuries, spine or joint conditions, are pregnant or have other contraindications, talk to a doctor before training. Listen to your body and stop if anything hurts."
+        ]
+      },
+      {
+        "h": "Copyright",
+        "p": [
+          "The videos and course materials belong to Katerina Khimicheva. You may watch them for yourself, but you may not copy, record, resell or publish them."
+        ]
+      },
+      {
+        "h": "Other",
+        "p": [
+          "We may update these terms; a purchase is governed by the terms published on the website at the moment of payment. These terms are governed by the laws of the Republic of Latvia. We first try to settle any dispute by writing to each other at {email}."
+        ]
+      }
+    ]
   }
 }
