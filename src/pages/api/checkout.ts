@@ -29,7 +29,8 @@ export const POST: APIRoute = async ({ request }) => {
     if (!local && env.ALLOW_MOCK_CHECKOUT !== '1') return json({ error: 'payments not configured' }, 503);
     const externalId = `mock_${crypto.randomUUID()}`;
     const { token } = await recordPurchase({ source: 'mock', externalId, email, amount: config.priceEur * 100, currency: 'eur', lang: l });
-    await sendAccessEmail({ email, lang: l, link: watchUrl(base, token) });
+    // the free preview checkout must not become a way to make movakate.com email any address, so it mails only on localhost
+    if (local) await sendAccessEmail({ email, lang: l, link: watchUrl(base, token) });
     return json({ url: `${prefix}/thanks?session_id=${externalId}` });
   }
 

@@ -2,8 +2,11 @@
   "name": "movakt",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
-  // Preview only: lets visitors click through checkout without Stripe. Delete before launch.
-  "vars": { "ALLOW_MOCK_CHECKOUT": "1" },
+  "vars": {
+    "MAIL_FROM": "MOVA KATE <hello@movakate.com>",
+    // Preview only: lets visitors click through checkout without Stripe. Delete before launch.
+    "ALLOW_MOCK_CHECKOUT": "1"
+  },
   // Deploy fails until movakate.com is in this Cloudflare account. www → root is a dashboard Redirect Rule.
   "workers_dev": true, // keep the old link Katya already has working
   "routes": [{ "pattern": "movakate.com", "custom_domain": true }],
