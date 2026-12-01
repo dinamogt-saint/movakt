@@ -54,7 +54,7 @@ const buy = t.header.buy.split('{price}');
 </header>
 </div>
 
-<dialog class="sheet" data-menu aria-label={t.header.navLabel}>
+<dialog class="sheet" data-menu tabindex="-1" aria-label={t.header.navLabel}>
   <div class="sheet-head">
     <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
     <nav class="langs" aria-label={t.header.langLabel}>
@@ -77,7 +77,8 @@ const buy = t.header.buy.split('{price}');
 <script>
   // Phone menu sheet; section links close it so the page scrolls to the anchor.
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
-  document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu?.showModal());
+  // focus the sheet itself, not the logo: iPhone draws a focus ring around whatever gets focus on open
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => { menu?.showModal(); menu?.focus(); });
   menu?.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => menu.close()));
 </script>
 
@@ -123,6 +124,7 @@ const buy = t.header.buy.split('{price}');
     background: var(--bg); color: var(--ink);
   }
   .sheet::backdrop { background: var(--bg); }
+  .sheet:focus-visible { outline: none; }
   .sheet-head {
     display: flex; align-items: center; gap: 14px; padding: 10px var(--gutter); border-bottom: 1px solid var(--line);
   }
