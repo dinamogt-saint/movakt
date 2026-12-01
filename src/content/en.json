@@ -429,5 +429,59 @@
         ]
       }
     ]
+  },
+  "privacy": {
+    "metaTitle": "Privacy",
+    "title": "Privacy",
+    "updated": "Version of 1 December 2026",
+    "sections": [
+      {
+        "h": "Who is responsible",
+        "p": [
+          "Katerina Khimicheva, posture coach, Riga, Latvia. Send any question about your data to {email}."
+        ]
+      },
+      {
+        "h": "What we collect",
+        "p": [
+          "When you pay by card: the email your lesson link goes to, and the amount and time of payment. Only Stripe receives your card details; we never see them.",
+          "When you pay through Tribute: we receive none of your data; Tribute sends your lesson link in Telegram.",
+          "When you sign up for a posture check or the course waitlist: your first and last name, email and, if you add it, your Telegram username.",
+          "Technical data: your IP address when you send a form, to limit spam. The site remembers your chosen currency (€ or ₽) in your browser. We use no advertising or analytics cookies."
+        ]
+      },
+      {
+        "h": "Why",
+        "p": [
+          "To give you access to the lessons and send you the link, to reply to your sign-up, to protect the forms from spam and to keep sales records. Legal bases: performing your purchase, your request, our legitimate interest in protecting the site, and legal accounting duties."
+        ]
+      },
+      {
+        "h": "Who we share it with",
+        "p": [
+          "Only services the site needs to work: Cloudflare (hosting and database), Stripe (card payments), Tribute (rouble payments), Resend (sending the link email) and YouTube by Google (playing the videos on the lessons page). We never sell your data or share it for advertising.",
+          "Some of these services may process data outside the EU; they do so under the EU standard contractual clauses."
+        ]
+      },
+      {
+        "h": "How long we keep it",
+        "p": [
+          "Purchase data is kept while you have access to the lessons and as long as accounting law requires. Sign-ups are kept while we need them to contact you. On request we delete everything the law doesn't require us to keep."
+        ]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "You can ask what data we hold about you, correct it, delete it, restrict its use, get a copy or object to its use. Write to {email}; we reply within a month.",
+          "If you think we are breaching your rights, you can complain to the Data State Inspectorate of Latvia (Datu valsts inspekcija, dvi.gov.lv)."
+        ]
+      },
+      {
+        "h": "Changes",
+        "p": [
+          "If we change this policy, the new version will appear on this page with a new date."
+        ]
+      }
+    ]
   }
 }

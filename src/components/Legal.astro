@@ -1,15 +1,15 @@
 ---
-// Terms of sale, RU/EN. Copy lives in content json under `terms`; {email} becomes a mailto link.
+// Terms of sale and privacy policy, RU/EN. Copy lives in content json under `terms` / `privacy`; {email} becomes a mailto link.
 import Shell from './Shell.astro';
 import { config } from '../config';
 import ru from '../content/ru.json';
 import en from '../content/en.json';
-interface Props { lang: 'ru' | 'en' }
-const { lang } = Astro.props;
-const t = (lang === 'en' ? en : ru).terms;
+interface Props { lang: 'ru' | 'en'; doc: 'terms' | 'privacy' }
+const { lang, doc } = Astro.props;
+const t = (lang === 'en' ? en : ru)[doc];
 const parts = (p: string) => p.split('{email}');
 ---
-<Shell lang={lang} title={t.metaTitle} paths={{ ru: '/ru/terms', en: '/en/terms' }}>
+<Shell lang={lang} title={t.metaTitle} paths={{ ru: `/ru/${doc}`, en: `/en/${doc}` }}>
   <article class="legal">
     <h1>{t.title}</h1>
     <p class="updated">{t.updated}</p>
