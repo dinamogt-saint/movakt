@@ -46,7 +46,7 @@ const waitHref = `/${lang}/waitlist`;
         <ul class="ticks">
           {t.audience.items.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="outro">{t.audience.outro}</p>
+        <p class="outro outro-quote">{t.audience.outro}</p>
       </div>
     </div>
   </section>
@@ -305,6 +305,7 @@ const waitHref = `/${lang}/waitlist`;
   .ticks li { position: relative; padding-left: 28px; }
   .ticks li::before { content: ''; position: absolute; left: 0; top: 0.78em; width: 14px; height: 1px; background: var(--ink); }
   .outro { margin-top: 32px; font-weight: 500; max-width: 40ch; }
+  .outro-quote { color: var(--cobalt); }
   .outro-big {
     margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--ink); max-width: 24ch;
     font-size: clamp(26px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.01em;
@@ -344,7 +345,7 @@ const waitHref = `/${lang}/waitlist`;
   /* about */
   .about { display: grid; gap: 28px; }
   :global(.about-photo) { aspect-ratio: 3 / 4; max-width: 360px; }
-  .about-text { font-size: clamp(20px, 2.4vw, 26px); line-height: 1.4; max-width: 34ch; }
+  .about-text { font-weight: 600; max-width: 52ch; }
   .about-more { margin-top: 16px; max-width: 52ch; }
   .about-link { display: inline-block; margin-top: 20px; }
 
