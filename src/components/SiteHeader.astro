@@ -30,6 +30,7 @@ const buy = t.header.buy.split('{price}');
     document.documentElement.dataset.cur = cur;
   })();
 </script>
+<div class="head-bar">
 <header class="head wrap">
   <a class="logo" href={home}>MOVA <span class="logo-idx">KATE</span></a>
   <nav class="langs" aria-label={t.header.langLabel}>
@@ -51,6 +52,7 @@ const buy = t.header.buy.split('{price}');
     <a class="nav-page" href={waitHref}>{t.header.course}</a>
   </nav>
 </header>
+</div>
 
 <dialog class="sheet" data-menu aria-label={t.header.navLabel}>
   <div class="sheet-head">
@@ -80,6 +82,8 @@ const buy = t.header.buy.split('{price}');
 </script>
 
 <style>
+  /* stays on top while scrolling; full-width so content never shows beside the container */
+  .head-bar { position: sticky; top: 0; z-index: 20; background: var(--bg); }
   .head {
     display: flex; flex-wrap: wrap; align-items: center; gap: 16px; row-gap: 10px;
     padding-block: 14px 12px; border-bottom: 1px solid var(--line);

@@ -18,9 +18,6 @@ const split = (s: string) => s.split('{price}');
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
 const waitHref = `/${lang}/waitlist`;
-// Two drifting rows of the same reviews in different order, like a wall of messages.
-const rv = t.reviews.items;
-const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <SiteHeader t={t} lang={lang} currency={currency} landing />
@@ -111,23 +108,15 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
         <p class="lead">{t.reviews.lead}</p>
       </div>
     </div>
-    <div class="drift" tabindex="0" aria-label={t.reviews.lead}>
-      {rows.map((row, r) => (
-        <div class={`drift-row drift-row-${r + 1}`}>
-          {[0, 1].map((copy) => (
-            <ul class="drift-track" aria-hidden={r > 0 || copy > 0 ? 'true' : undefined}>
-              {row.map((v) => (
-                <li class="bubble">
-                  {v.name && <span class="bubble-name">{v.name}</span>}
-                  <p>{v.text}</p>
-                  <span class="bubble-src">{t.reviews.source}</span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+    <ul class="reviews" tabindex="0" aria-label={t.reviews.lead}>
+      {t.reviews.items.map((v) => (
+        <li class="bubble">
+          {v.name && <span class="bubble-name">{v.name}</span>}
+          <p>{v.text}</p>
+          <span class="bubble-src">{t.reviews.source}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   </section>
 
   <section class="sec price-sec" id="price" aria-labelledby="s-price">
@@ -361,35 +350,21 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 
   @media (min-width: 700px) { .about { grid-template-columns: 5fr 7fr; gap: 48px; align-items: end; } }
 
-  /* reviews: two rows drifting in opposite directions; each track is doubled so the loop is seamless */
-  .drift {
-    margin-top: 40px; display: grid; gap: 16px; overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  /* reviews: one row the visitor swipes; on wide screens they all fit in columns */
+  .reviews {
+    list-style: none; margin: 40px 0 0; padding: 0 var(--gutter) 8px;
+    display: flex; align-items: flex-start; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain;
   }
-  .drift-row { display: flex; width: max-content; animation: drift 90s linear infinite; }
-  .drift-row-2 { animation-duration: 110s; animation-direction: reverse; }
-  /* pause for a mouse or keyboard only: on phones a tap leaves :hover/:focus stuck and the wall would stop for good */
-  @media (hover: hover) { .drift:hover .drift-row { animation-play-state: paused; } }
-  .drift:focus-visible .drift-row { animation-play-state: paused; }
-  @keyframes drift { to { transform: translateX(-50%); } }
-  .drift-track { list-style: none; margin: 0; padding: 0 8px; display: flex; align-items: flex-start; gap: 16px; }
   .bubble {
-    width: min(78vw, 340px); padding: 14px 16px 10px; background: var(--surface);
-    border-radius: 16px 16px 16px 4px; font-size: 16px; line-height: 1.5;
+    flex: none; width: min(78vw, 300px); scroll-snap-align: start; padding: 12px 14px 8px; background: var(--surface);
+    border-radius: 16px 16px 16px 4px; font-size: 15px; line-height: 1.5;
   }
   .bubble-name { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--cobalt); }
   .bubble-src { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-align: right; }
-  @media (max-width: 699px) {
-    .drift { gap: 12px; }
-    .drift-track { gap: 12px; }
-    .bubble { width: min(62vw, 250px); padding: 12px 14px 8px; font-size: 14px; line-height: 1.45; }
-    .bubble-name { font-size: 13px; }
-    .bubble-src { font-size: 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .drift { overflow-x: auto; mask-image: none; padding-inline: var(--gutter); }
-    .drift-row { animation: none; }
-    .drift-row-2, .drift-track[aria-hidden] { display: none; }
+  @media (min-width: 900px) {
+    .reviews { display: block; columns: 3; column-gap: 16px; overflow: visible; padding: 0; width: min(var(--container), 100% - 2 * var(--gutter)); margin-inline: auto; }
+    .bubble { width: auto; break-inside: avoid; margin-bottom: 16px; padding: 14px 16px 10px; font-size: 16px; }
   }
 
   /* price: the one upholstered card below the hero */

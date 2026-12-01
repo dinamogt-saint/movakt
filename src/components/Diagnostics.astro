@@ -80,7 +80,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
   @media (min-width: 900px) {
     .diag { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 64px; padding-block: 64px 96px; }
-    .card { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 32px; align-self: start; padding: 32px; }
+    .card { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--head-h) + 32px); align-self: start; padding: 32px; }
     .how { grid-column: 1; }
   }
 
