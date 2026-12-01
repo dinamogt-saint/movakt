@@ -425,6 +425,7 @@ const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
   .bubble-src { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-align: right; }
   @media (max-width: 699px) {
     .drift, .drift-track { gap: 12px; }
+    .drift-row + .drift-row { display: none; } /* one row on phones */
     .bubble { width: min(62vw, 250px); padding: 12px 14px 8px; font-size: 14px; line-height: 1.45; }
     .bubble-name { font-size: 13px; }
     .bubble-src { font-size: 11px; }
