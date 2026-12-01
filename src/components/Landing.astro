@@ -18,6 +18,9 @@ const split = (s: string) => s.split('{price}');
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
 const waitHref = `/${lang}/waitlist`;
+// Two drifting rows of the same reviews in different order, like a wall of messages.
+const rv = t.reviews.items;
+const rows = [rv, [rv[3], rv[1], rv[4], rv[0], rv[2]]];
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <SiteHeader t={t} lang={lang} currency={currency} landing />
@@ -108,15 +111,24 @@ const waitHref = `/${lang}/waitlist`;
         <p class="lead">{t.reviews.lead}</p>
       </div>
     </div>
-    <ul class="reviews" tabindex="0" aria-label={t.reviews.lead}>
-      {t.reviews.items.map((v) => (
-        <li class="bubble">
-          {v.name && <span class="bubble-name">{v.name}</span>}
-          <p>{v.text}</p>
-          <span class="bubble-src">{t.reviews.source}</span>
-        </li>
+    <div class="drift">
+      {rows.map((row, r) => (
+        <div class="drift-row" data-drift={r === 0 ? 1 : -1} tabindex={r === 0 ? 0 : undefined}
+          aria-label={r === 0 ? t.reviews.lead : undefined} aria-hidden={r > 0 ? 'true' : undefined}>
+          {[0, 1, 2].map((copy) => (
+            <ul class="drift-track" aria-hidden={copy > 0 ? 'true' : undefined}>
+              {row.map((v) => (
+                <li class="bubble">
+                  {v.name && <span class="bubble-name">{v.name}</span>}
+                  <p>{v.text}</p>
+                  <span class="bubble-src">{t.reviews.source}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       ))}
-    </ul>
+    </div>
   </section>
 
   <section class="sec price-sec" id="price" aria-labelledby="s-price">
@@ -217,6 +229,51 @@ const waitHref = `/${lang}/waitlist`;
   const priceSec = document.getElementById('price');
   if (bar && priceSec) {
     new IntersectionObserver(([e]) => bar.toggleAttribute('hidden', e.isIntersecting)).observe(priceSec);
+  }
+
+  // Reviews drift on their own; a touch, wheel, hover or focus hands the row to the visitor, drift resumes 3 s later.
+  // Each row holds three copies of its track: past one copy's width we jump back by it, so the loop never ends.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-drift]').forEach((row) => {
+      const dir = Number(row.dataset.drift);
+      const speed = dir > 0 ? 20 : 16; // px per second
+      const half = () => (row.firstElementChild as HTMLElement).offsetWidth;
+      let pos = dir > 0 ? 0 : half(), held = false, seen = false, resume = 0, last = 0;
+      row.scrollLeft = pos;
+      const wrap = () => {
+        const h = half();
+        if (row.scrollLeft >= h) row.scrollLeft -= h;
+        else if (row.scrollLeft <= 0) row.scrollLeft += h;
+      };
+      const hold = () => { held = true; clearTimeout(resume); };
+      const release = () => { clearTimeout(resume); resume = window.setTimeout(() => { held = false; pos = row.scrollLeft; }, 3000); };
+      row.addEventListener('pointerdown', hold);
+      row.addEventListener('touchstart', hold, { passive: true });
+      row.addEventListener('touchend', release);
+      row.addEventListener('pointerup', release);
+      row.addEventListener('wheel', () => { hold(); release(); }, { passive: true });
+      row.addEventListener('focusin', hold);
+      row.addEventListener('focusout', release);
+      if (matchMedia('(hover: hover)').matches) {
+        row.addEventListener('mouseenter', hold);
+        row.addEventListener('mouseleave', release);
+      }
+      row.addEventListener('scroll', () => { if (held) wrap(); }, { passive: true });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(row);
+      const tick = (now: number) => {
+        const dt = Math.min(now - last, 100) / 1000;
+        last = now;
+        if (seen && !held) {
+          pos += dir * speed * dt;
+          const h = half();
+          if (pos >= h) pos -= h;
+          else if (pos <= 0) pos += h;
+          row.scrollLeft = pos;
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame((now) => { last = now; tick(now); });
+    });
   }
 
   // Currency switch next to the price; the choice is remembered on this device.
@@ -351,21 +408,26 @@ const waitHref = `/${lang}/waitlist`;
 
   @media (min-width: 700px) { .about { grid-template-columns: 5fr 7fr; gap: 48px; align-items: end; } }
 
-  /* reviews: one row the visitor swipes; on wide screens they all fit in columns */
-  .reviews {
-    list-style: none; margin: 40px 0 0; padding: 0 var(--gutter) 8px;
-    display: flex; align-items: flex-start; gap: 12px;
-    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain;
+  /* reviews: two rows drifting in opposite directions (script below), each a normal scroller you can swipe;
+     the track is tripled so the loop is seamless and a wide screen never runs out of scroll */
+  .drift {
+    margin-top: 40px; display: grid; gap: 16px;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
+  .drift-row { display: flex; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .drift-row::-webkit-scrollbar { display: none; }
+  .drift-track { flex: none; list-style: none; margin: 0; padding: 0 8px; display: flex; align-items: flex-start; gap: 16px; }
   .bubble {
-    flex: none; width: min(78vw, 300px); scroll-snap-align: start; padding: 12px 14px 8px; background: var(--surface);
-    border-radius: 16px 16px 16px 4px; font-size: 15px; line-height: 1.5;
+    flex: none; width: min(78vw, 340px); padding: 14px 16px 10px; background: var(--surface);
+    border-radius: 16px 16px 16px 4px; font-size: 16px; line-height: 1.5;
   }
   .bubble-name { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; color: var(--cobalt); }
   .bubble-src { display: block; margin-top: 8px; font-size: 12px; color: var(--muted); text-align: right; }
-  @media (min-width: 900px) {
-    .reviews { display: block; columns: 3; column-gap: 16px; overflow: visible; padding: 0; width: min(var(--container), 100% - 2 * var(--gutter)); margin-inline: auto; }
-    .bubble { width: auto; break-inside: avoid; margin-bottom: 16px; padding: 14px 16px 10px; font-size: 16px; }
+  @media (max-width: 699px) {
+    .drift, .drift-track { gap: 12px; }
+    .bubble { width: min(62vw, 250px); padding: 12px 14px 8px; font-size: 14px; line-height: 1.45; }
+    .bubble-name { font-size: 13px; }
+    .bubble-src { font-size: 11px; }
   }
 
   /* price: the one upholstered card below the hero */
