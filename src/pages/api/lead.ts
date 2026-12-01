@@ -34,5 +34,15 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     ).bind(crypto.randomUUID(), type, firstName, lastName, email, telegram || null, lang(b.lang), ts),
   ]);
   console.log(`[lead] ${type} ${firstName} ${lastName} ${email} ${telegram ? '@' + telegram : ''}`);
+  if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
+    const what = type === 'diagnostics' ? 'Диагностика' : 'Курс, лист ожидания';
+    const text = [`Новая заявка: ${what}`, `${firstName} ${lastName}`, email, telegram ? `@${telegram}` : '', `Язык: ${lang(b.lang).toUpperCase()}`]
+      .filter(Boolean).join('\n');
+    // the lead is already saved, so a Telegram failure must not fail the form
+    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
+    }).catch((e) => console.error('[lead] telegram ping failed', e));
+  }
   return json({ ok: true });
 };
