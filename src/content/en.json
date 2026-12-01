@@ -339,7 +339,8 @@
     "gear": "Optional equipment: 2–3 kg dumbbells or 2 water bottles, 2 shoulder-height sticks (mops, ski poles). You can do without them.",
     "review": "Finished the lessons? Tell us how it feels: a review helps a lot.",
     "reviewLink": "Write on Telegram",
-    "support": "Something not working? Write to us:"
+    "support": "Something not working? Write to us:",
+    "next": "Want to keep going?"
   },
   "notFound": {
     "title": "Page not found",

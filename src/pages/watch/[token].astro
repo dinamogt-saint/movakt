@@ -37,6 +37,13 @@ const embeds = await lessonEmbeds(lessons.length);
       </li>
     ))}
   </ol>
+  <section class="next">
+    <h2>{t.next}</h2>
+    <div class="next-links">
+      <a class="btn btn-solid" href={config.diagnosticsChat} rel="noopener">{c.diag.cta}</a>
+      <a class="btn btn-line" href={config.courseChannel} rel="noopener">{c.next.join}</a>
+    </div>
+  </section>
   <section class="after">
     <p>{t.gear}</p>
     <p>{t.review} <a href={config.telegram} rel="noopener">{t.reviewLink}</a></p>
@@ -59,5 +66,9 @@ const embeds = await lessonEmbeds(lessons.length);
   .player iframe { width: 100%; height: 100%; border: 0; display: block; }
   .player .ph { height: 100%; }
   .lesson p { margin-top: 16px; max-width: 64ch; }
+  .next { padding-block: 40px; border-bottom: 1px solid var(--line); }
+  .next h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+  .next-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 599px) { .next-links .btn { width: 100%; } }
   .after { padding-top: 40px; display: grid; gap: 12px; max-width: 64ch; }
 </style>
