@@ -436,7 +436,7 @@
       {
         "h": "Who we share it with",
         "p": [
-          "Only services the site needs to work: Cloudflare (hosting and database), Stripe (card payments), Tribute (rouble payments), Resend (sending the link email) and YouTube by Google (playing the videos on the lessons page). We never sell your data or share it for advertising.",
+          "Only services the site needs to work: Cloudflare (hosting and database), Stripe (card payments), Tribute (rouble payments), Resend (sending the link email) and Bunny.net (playing the videos on the lessons page). We never sell your data or share it for advertising.",
           "Some of these services may process data outside the EU; they do so under the EU standard contractual clauses."
         ]
       },
