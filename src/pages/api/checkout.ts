@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { config } from '../../config';
-import { env, json, lang, recordPurchase, sendAccessEmail, siteUrl, watchUrl, createCheckoutSession } from '../../lib/server';
+import { env, issueToken, json, lang, recordPurchase, sendAccessEmail, siteUrl, watchUrl, createCheckoutSession } from '../../lib/server';
 
 export const prerender = false;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -28,9 +28,9 @@ export const POST: APIRoute = async ({ request }) => {
     const local = host === 'localhost' || host === '127.0.0.1';
     if (!local && env.ALLOW_MOCK_CHECKOUT !== '1') return json({ error: 'payments not configured' }, 503);
     const externalId = `mock_${crypto.randomUUID()}`;
-    const { token } = await recordPurchase({ source: 'mock', externalId, email, amount: config.priceEur * 100, currency: 'eur', lang: l });
+    const { purchaseId } = await recordPurchase({ source: 'mock', externalId, email, amount: config.priceEur * 100, currency: 'eur', lang: l });
     // the free preview checkout must not become a way to make movakate.com email any address, so it mails only on localhost
-    if (local) await sendAccessEmail({ email, lang: l, link: watchUrl(base, token) });
+    if (local && purchaseId) await sendAccessEmail({ email, lang: l, link: watchUrl(base, await issueToken(purchaseId)) });
     return json({ url: `${prefix}/thanks?session_id=${externalId}` });
   }
 

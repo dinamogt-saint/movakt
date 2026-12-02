@@ -303,10 +303,11 @@
   "mail": {
     "subject": "Your 3 posture lessons",
     "hello": "Hello!",
-    "body": "Thank you for your purchase. Your lessons open with a personal link that works forever, on any device:",
+    "body": "Thank you for your purchase. Your lessons open with a personal link. It works once: open it on the device you will watch on, and the lessons stay open there.",
     "waiver": "You received access to digital content immediately after payment and confirmed that the 14-day right of withdrawal does not apply to it.",
     "waiverCheckout": "I want access to the lessons right away and understand that I thereby lose my 14-day right of withdrawal.",
-    "support": "If something does not open, write to us:"
+    "support": "If something does not open, write to us:",
+    "other": "For another device, request a new link here:"
   },
   "thanks": {
     "title": "Payment received",
@@ -318,8 +319,8 @@
     "lost": "Request the link again"
   },
   "access": {
-    "title": "Lost your lesson link?",
-    "lead": "Enter the email you used at checkout and we will send the link again.",
+    "title": "Open the lessons",
+    "lead": "Enter the email you used at checkout and we will send a new sign-in link. Open it on the device you will watch on.",
     "email": "Email",
     "submit": "Send the link",
     "done": "If there is a purchase with this email, the link is on its way. Check your spam folder too.",
@@ -340,7 +341,12 @@
     "review": "Finished the lessons? Tell us how it feels: a review helps a lot.",
     "reviewLink": "Write on Telegram",
     "support": "Something not working? Write to us:",
-    "next": "Want to keep going?"
+    "next": "Want to keep going?",
+    "enter": "Open the lessons",
+    "once": "This sign-in link works once: after you tap it, the lessons open and stay open on this device.",
+    "usedTitle": "This link has already been used",
+    "used": "Sign-in links work once. To open the lessons on this device, request a new one: it will go to the email you used at checkout.",
+    "newLink": "Get a new link"
   },
   "notFound": {
     "title": "Page not found",
@@ -411,7 +417,7 @@
   "privacy": {
     "metaTitle": "Privacy",
     "title": "Privacy",
-    "updated": "Version of 1 December 2026",
+    "updated": "Version of 2 December 2026",
     "sections": [
       {
         "h": "Who is responsible",
@@ -424,7 +430,7 @@
         "p": [
           "When you pay by card: the email your lesson link goes to, and the amount and time of payment. Only Stripe receives your card details; we never see them.",
           "When you pay through Tribute: we receive none of your data; Tribute sends your lesson link in Telegram.",
-          "Technical data: your IP address when you ask for the lesson link again, to limit spam. The site remembers your chosen currency (€ or ₽) in your browser. We use no advertising or analytics cookies."
+          "Technical data: your IP address when you ask for the lesson link again, to limit spam. After you sign in with the link, your browser keeps a sign-in cookie so the lessons stay open on that device. The site remembers your chosen currency (€ or ₽) in your browser. We use no advertising or analytics cookies."
         ]
       },
       {

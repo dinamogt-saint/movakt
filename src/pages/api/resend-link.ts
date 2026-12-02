@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { env, json, lang, sendAccessEmail, siteUrl, watchUrl } from '../../lib/server';
+import { env, issueToken, json, lang, sendAccessEmail, siteUrl, watchUrl } from '../../lib/server';
 
 export const prerender = false;
 // shortcut: check-then-insert, so a burst of parallel requests can slip past the limit; move to a Durable Object or CF rate-limit rule if abused.
@@ -23,10 +23,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     env.DB.prepare(`INSERT INTO resend_requests (key, created_at) VALUES (?, ?)`).bind(`ip:${ip}`, ts),
   ]);
 
+  // Every resend mints a new one-time link (old links may already be spent). Revoked purchases get nothing.
   const row = await env.DB.prepare(
-    `SELECT t.token, p.lang FROM purchases p JOIN access_tokens t ON t.purchase_id = p.id
-     WHERE p.email = ? AND t.revoked = 0 ORDER BY p.created_at DESC LIMIT 1`,
-  ).bind(email).first<{ token: string; lang: string }>();
-  if (row) await sendAccessEmail({ email, lang: lang(body.lang ?? row.lang), link: watchUrl(siteUrl(request), row.token) });
+    `SELECT p.id, p.lang FROM purchases p WHERE p.email = ?
+     AND EXISTS (SELECT 1 FROM access_tokens t WHERE t.purchase_id = p.id AND t.revoked = 0)
+     ORDER BY p.created_at DESC LIMIT 1`,
+  ).bind(email).first<{ id: string; lang: string }>();
+  if (row) await sendAccessEmail({ email, lang: lang(body.lang ?? row.lang), link: watchUrl(siteUrl(request), await issueToken(row.id)) });
   return done;
 };

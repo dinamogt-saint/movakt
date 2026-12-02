@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { env, json, lang, recordPurchase, sendAccessEmail, siteUrl, watchUrl, verifyStripeSignature } from '../../lib/server';
+import { env, issueToken, json, lang, recordPurchase, sendAccessEmail, siteUrl, watchUrl, verifyStripeSignature } from '../../lib/server';
 
 export const prerender = false;
 
@@ -28,8 +28,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   const email = (s.customer_details?.email ?? s.customer_email ?? '').toLowerCase() || null;
   const l = lang(s.metadata?.lang ?? s.client_reference_id);
-  const { token, created } = await recordPurchase({ source: 'stripe', externalId: s.id, email, amount: s.amount_total, currency: s.currency, lang: l });
+  const { created, purchaseId } = await recordPurchase({ source: 'stripe', externalId: s.id, email, amount: s.amount_total, currency: s.currency, lang: l });
   // Only the first delivery sends the email; Stripe retries must not duplicate it.
-  if (created && email) await sendAccessEmail({ email, lang: l, link: watchUrl(siteUrl(request), token) });
+  // The email gets its own one-time link: the thanks page spends the purchase token.
+  if (created && email && purchaseId) await sendAccessEmail({ email, lang: l, link: watchUrl(siteUrl(request), await issueToken(purchaseId)) });
   return json({ received: true });
 };

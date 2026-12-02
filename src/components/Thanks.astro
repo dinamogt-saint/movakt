@@ -11,14 +11,14 @@ const prefix = `/${lang}`;
   <div class="box" data-thanks data-lang={lang} data-ready={t.ready} data-slow={t.slow}>
     <h1>{t.title}</h1>
     <p class="msg" data-msg aria-live="polite">{t.waiting}</p>
-    <a class="btn btn-solid" data-open hidden href="#">{t.open}</a>
+    <form method="post" data-open hidden><button class="btn btn-solid" type="submit">{t.open}</button></form>
     <p class="hint">{t.spam} <a href={`${prefix}/access`}>{t.lost}</a></p>
   </div>
 </Shell>
 <script>
   const box = document.querySelector<HTMLElement>('[data-thanks]')!;
   const msg = box.querySelector<HTMLElement>('[data-msg]')!;
-  const open = box.querySelector<HTMLAnchorElement>('[data-open]')!;
+  const open = box.querySelector<HTMLFormElement>('[data-open]')!;
   const id = new URLSearchParams(location.search).get('session_id');
   // Poll every 2s for up to 20s while the webhook lands.
   let tries = 0;
@@ -29,7 +29,7 @@ const prefix = `/${lang}`;
       const d = await r.json();
       // Stripe's Payment Link has one return URL (/thanks → /ru/thanks); send EN buyers to their page.
       if (d.status === 'ready' && d.lang && d.lang !== box.dataset.lang) { location.replace(`/${d.lang}/thanks${location.search}`); return; }
-      if (d.status === 'ready') { msg.textContent = box.dataset.ready!; open.href = d.url; open.hidden = false; return; }
+      if (d.status === 'ready') { msg.textContent = box.dataset.ready!; open.action = d.url; open.hidden = false; return; }
     } catch {}
     if (++tries >= 10) { msg.textContent = box.dataset.slow!; return; }
     setTimeout(poll, 2000);
@@ -42,5 +42,5 @@ const prefix = `/${lang}`;
   .msg { font-size: 19px; }
   .hint { font-size: 15px; color: var(--muted); }
   [data-open] { justify-self: start; }
-  .btn-solid[hidden] { display: none; }
+  [data-open][hidden] { display: none; }
 </style>

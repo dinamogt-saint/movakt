@@ -45,7 +45,7 @@ export async function recordPurchase(p: {
   currency: string;
   lang: Lang;
   telegramUserId?: number | null;
-}): Promise<{ token: string; created: boolean }> {
+}): Promise<{ token: string; created: boolean; purchaseId?: string }> {
   const existing = await tokenForExternalId(p.externalId);
   if (existing) return { token: existing, created: false };
   const id = crypto.randomUUID();
@@ -65,7 +65,7 @@ export async function recordPurchase(p: {
     // lost a race with a parallel delivery of the same event
     return { token: (await tokenForExternalId(p.externalId))!, created: false };
   }
-  return { token, created: true };
+  return { token, created: true, purchaseId: id };
 }
 
 export async function tokenForExternalId(externalId: string): Promise<string | null> {
@@ -76,17 +76,53 @@ export async function tokenForExternalId(externalId: string): Promise<string | n
   return row?.token ?? null;
 }
 
-/** Returns the purchase language for a valid token, or null (unknown / revoked). */
-export async function checkToken(token: string): Promise<{ lang: Lang } | null> {
+export const SESSION_COOKIE = 'mova_s';
+const MAX_DEVICES = 3; // a 4th sign-in signs out the oldest device, so forwarding links costs the buyer their own access
+
+/** A fresh one-time sign-in token for a purchase (emails and resends each get their own). */
+export async function issueToken(purchaseId: string): Promise<string> {
+  const token = newToken();
+  await env.DB.prepare(`INSERT INTO access_tokens (token, purchase_id, created_at) VALUES (?, ?, ?)`).bind(token, purchaseId, now()).run();
+  return token;
+}
+
+/** shared = the Tribute link (opens lessons directly); fresh/used = a one-time purchase token; null = unknown or revoked. */
+export async function tokenState(token: string): Promise<{ kind: 'shared' | 'fresh' | 'used'; lang: Lang } | null> {
   if (!/^[A-Za-z0-9_-]{20,64}$/.test(token)) return null;
-  if (env.TRIBUTE_SHARED_TOKEN && token === env.TRIBUTE_SHARED_TOKEN) return { lang: 'ru' };
+  if (env.TRIBUTE_SHARED_TOKEN && token === env.TRIBUTE_SHARED_TOKEN) return { kind: 'shared', lang: 'ru' };
   const row = await env.DB.prepare(
-    `SELECT p.lang FROM access_tokens t LEFT JOIN purchases p ON p.id = t.purchase_id
-     WHERE t.token = ? AND t.revoked = 0`,
-  ).bind(token).first<{ lang: string | null }>();
+    `SELECT p.lang, t.used_at FROM access_tokens t JOIN purchases p ON p.id = t.purchase_id WHERE t.token = ? AND t.revoked = 0`,
+  ).bind(token).first<{ lang: string; used_at: string | null }>();
+  return row ? { kind: row.used_at ? 'used' : 'fresh', lang: lang(row.lang) } : null;
+}
+
+/** Spends a one-time token and opens a device session; null if the token was already used, unknown or revoked. */
+export async function redeemToken(token: string): Promise<string | null> {
+  const ts = now();
+  const row = await env.DB.prepare(
+    `UPDATE access_tokens SET used_at = ?, last_used_at = ? WHERE token = ? AND used_at IS NULL AND revoked = 0 AND purchase_id IS NOT NULL
+     RETURNING purchase_id`,
+  ).bind(ts, ts, token).first<{ purchase_id: string }>();
   if (!row) return null;
-  await env.DB.prepare(`UPDATE access_tokens SET last_used_at = ? WHERE token = ?`).bind(now(), token).run();
-  return { lang: lang(row.lang) };
+  const id = newToken();
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO sessions (id, purchase_id, created_at) VALUES (?, ?, ?)`).bind(id, row.purchase_id, ts),
+    env.DB.prepare(
+      `DELETE FROM sessions WHERE purchase_id = ? AND id NOT IN
+       (SELECT id FROM sessions WHERE purchase_id = ? ORDER BY created_at DESC LIMIT ${MAX_DEVICES})`,
+    ).bind(row.purchase_id, row.purchase_id),
+  ]);
+  return id;
+}
+
+/** Purchase language for a signed-in device, or null. A purchase whose tokens are all revoked loses its sessions too. */
+export async function sessionLang(id: string | undefined): Promise<Lang | null> {
+  if (!id || !/^[A-Za-z0-9_-]{20,64}$/.test(id)) return null;
+  const row = await env.DB.prepare(
+    `SELECT p.lang FROM sessions s JOIN purchases p ON p.id = s.purchase_id
+     WHERE s.id = ? AND EXISTS (SELECT 1 FROM access_tokens t WHERE t.purchase_id = p.id AND t.revoked = 0)`,
+  ).bind(id).first<{ lang: string }>();
+  return row ? lang(row.lang) : null;
 }
 
 // ---------- Stripe (REST, no SDK) ----------
@@ -128,7 +164,7 @@ export { verifyStripeSignature };
 
 export async function sendAccessEmail(opts: { email: string; lang: Lang; link: string }) {
   const m = copy(opts.lang).mail;
-  const text = [m.hello, '', m.body, opts.link, '', m.waiver, '', m.support, `${config.email} · ${config.telegram}`].join('\n');
+  const text = [m.hello, '', m.body, opts.link, '', m.other, `${new URL(opts.link).origin}/${opts.lang}/access`, '', m.waiver, '', m.support, `${config.email} · ${config.telegram}`].join('\n');
   if (!env.RESEND_API_KEY) {
     // shortcut: no Resend key locally, so the email goes to the dev log; set RESEND_API_KEY to send for real.
     console.log(`[mail → ${opts.email}] ${m.subject}\n${text}`);

@@ -1,0 +1,15 @@
+---
+// Lessons for a signed-in device; without a session, send the visitor to request a sign-in link.
+import Lessons from '../../components/Lessons.astro';
+import { SESSION_COOKIE, sessionLang } from '../../lib/server';
+
+export const prerender = false;
+const l = await sessionLang(Astro.cookies.get(SESSION_COOKIE)?.value);
+if (!l) {
+  const ru = /(^|,)\s*ru\b/i.test(Astro.request.headers.get('accept-language') ?? '');
+  return Astro.redirect(ru ? '/ru/access' : '/en/access', 303);
+}
+Astro.response.headers.set('x-robots-tag', 'noindex');
+Astro.response.headers.set('cache-control', 'private, no-store');
+---
+<Lessons lang={l} />
