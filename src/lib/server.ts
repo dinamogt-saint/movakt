@@ -164,7 +164,7 @@ export { verifyStripeSignature };
 
 export async function sendAccessEmail(opts: { email: string; lang: Lang; link: string }) {
   const m = copy(opts.lang).mail;
-  const text = [m.hello, '', m.body, opts.link, '', m.other, `${new URL(opts.link).origin}/${opts.lang}/access`, '', m.waiver, '', m.support, `${config.email} · ${config.telegram}`].join('\n');
+  const text = [m.hello, '', m.body, opts.link, '', m.other, `${new URL(opts.link).origin}/${opts.lang}/access`, '', m.support, `${config.email} · ${config.telegram}`].join('\n');
   if (!env.RESEND_API_KEY) {
     // shortcut: no Resend key locally, so the email goes to the dev log; set RESEND_API_KEY to send for real.
     console.log(`[mail → ${opts.email}] ${m.subject}\n${text}`);
