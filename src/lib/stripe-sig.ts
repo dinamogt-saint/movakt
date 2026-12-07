@@ -19,3 +19,13 @@ function timingSafeEqual(a: string, b: string) {
   return diff === 0;
 }
 
+
+/** Tribute trbt-signature: hmac_sha256(apiKey, body). Docs don't name the encoding, so hex and base64 both pass. */
+export async function verifyTributeSignature(payload: string, header: string | null, apiKey: string) {
+  if (!header) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(apiKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload));
+  const b64 = btoa(String.fromCharCode(...new Uint8Array(mac)));
+  const got = header.trim().replace(/^sha256=/, '');
+  return timingSafeEqual(got.toLowerCase(), hex(mac)) || timingSafeEqual(got, b64);
+}

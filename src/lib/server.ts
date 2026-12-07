@@ -18,6 +18,9 @@ export interface Env {
   BUNNY_VIDEO_IDS?: string;
   YOUTUBE_VIDEO_IDS?: string;
   TRIBUTE_SHARED_TOKEN?: string;
+  TRIBUTE_API_KEY?: string;
+  TRIBUTE_PRODUCT_IDS?: string;
+  TELEGRAM_BOT_TOKEN?: string;
   ALLOW_MOCK_CHECKOUT?: string;
 }
 export const env = cfEnv as unknown as Env;
@@ -157,8 +160,8 @@ export async function createCheckoutSession(opts: { email: string; lang: Lang; b
   return data.url;
 }
 
-import { hex, verifyStripeSignature } from './stripe-sig';
-export { verifyStripeSignature };
+import { hex, verifyStripeSignature, verifyTributeSignature } from './stripe-sig';
+export { verifyStripeSignature, verifyTributeSignature };
 
 // ---------- email ----------
 
@@ -179,6 +182,40 @@ export async function sendAccessEmail(opts: { email: string; lang: Lang; link: s
 }
 
 // ---------- Bunny Stream ----------
+
+// ---------- Telegram bot (Tribute buyers get their personal link here) ----------
+
+/** Webhook secret derived from the bot token, so there is no extra secret to manage. */
+export async function telegramSecret() {
+  return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`movakt-tg:${env.TELEGRAM_BOT_TOKEN}`))).slice(0, 48);
+}
+
+export async function telegram(method: string, body: Record<string, unknown>) {
+  const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return res.json() as Promise<{ ok: boolean; description?: string }>;
+}
+
+/** Sends a fresh one-time link if this Telegram user has a live Tribute purchase. False = no purchase found. */
+export async function sendTelegramAccess(chatId: number, base: string): Promise<boolean> {
+  const row = await env.DB.prepare(
+    `SELECT p.id FROM purchases p WHERE p.telegram_user_id = ?
+     AND EXISTS (SELECT 1 FROM access_tokens t WHERE t.purchase_id = p.id AND t.revoked = 0)
+     ORDER BY p.created_at DESC LIMIT 1`,
+  ).bind(chatId).first<{ id: string }>();
+  if (!row) return false;
+  const b = ru.bot;
+  const r = await telegram('sendMessage', {
+    chat_id: chatId,
+    text: b.access,
+    reply_markup: { inline_keyboard: [[{ text: b.open, url: watchUrl(base, await issueToken(row.id)) }]] },
+  });
+  if (!r.ok) console.error('telegram sendMessage', chatId, r.description);
+  return true;
+}
 
 const idList = (v?: string) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
