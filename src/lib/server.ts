@@ -167,7 +167,17 @@ export { verifyStripeSignature, verifyTributeSignature };
 
 export async function sendAccessEmail(opts: { email: string; lang: Lang; link: string }) {
   const m = copy(opts.lang).mail;
-  const text = [m.hello, '', m.body, opts.link, '', m.other, `${new URL(opts.link).origin}/${opts.lang}/access`, '', m.support, `${config.email} · ${config.telegram}`].join('\n');
+  const tg = config.telegram;
+  const text = [m.hello, '', m.body, opts.link, '', m.tips, tg, '', m.bye, m.sign].join('\n');
+  // Copy is ours and the link is a URL-safe token, so nothing here needs escaping.
+  const p = 'margin:0 0 16px;font:16px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#15171c';
+  const html = `<div style="max-width:520px">
+<p style="${p}">${m.hello}</p>
+<p style="${p}">${m.body}</p>
+<p style="margin:0 0 24px"><a href="${opts.link}" style="display:inline-block;padding:14px 28px;background:#15171c;color:#fafafb;text-decoration:none;font:600 16px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif">${m.open}</a></p>
+<p style="${p}">${m.tips} <a href="${tg}" style="color:#2747d6">${tg.replace('https://', '')}</a></p>
+<p style="${p}">${m.bye}<br>${m.sign}</p>
+</div>`;
   if (!env.RESEND_API_KEY) {
     // shortcut: no Resend key locally, so the email goes to the dev log; set RESEND_API_KEY to send for real.
     console.log(`[mail → ${opts.email}] ${m.subject}\n${text}`);
@@ -176,7 +186,7 @@ export async function sendAccessEmail(opts: { email: string; lang: Lang; link: s
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: opts.email, subject: m.subject, text }),
+    body: JSON.stringify({ from: env.MAIL_FROM, to: opts.email, subject: m.subject, text, html }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
 }

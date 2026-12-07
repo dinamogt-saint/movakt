@@ -307,12 +307,14 @@
     "buy": "Buy the lessons"
   },
   "mail": {
-    "subject": "Your 3 posture lessons",
+    "subject": "Your lessons are ready",
     "hello": "Hello!",
-    "body": "Thank you for your purchase. Your lessons open with a personal link. It works once: open it on the device you will watch on, and the lessons stay open there.",
-    "waiverCheckout": "I want access to the lessons right away and understand that I thereby lose my 14-day right of withdrawal.",
-    "support": "If something does not open, write to us:",
-    "other": "For another device, request a new link here:"
+    "body": "Thank you for choosing my lessons. All three are here:",
+    "open": "Open the lessons",
+    "tips": "Watch them in order and find 15–20 minutes when no one will disturb you. If something doesn't open or you have questions about the exercises, message me on Telegram, I'm here:",
+    "bye": "Enjoy your practice!",
+    "sign": "Katerina",
+    "waiverCheckout": "I want access to the lessons right away and understand that I thereby lose my 14-day right of withdrawal."
   },
   "thanks": {
     "title": "Payment received",
