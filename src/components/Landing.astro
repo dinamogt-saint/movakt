@@ -18,6 +18,7 @@ const split = (s: string) => s.split('{price}');
 const lessons = t.lessons.items;
 const diagHref = `/${lang}/diagnostics`;
 const waitHref = config.courseChannel;
+const fill = (s: string) => s.replace('{now}', String(config.diagnosticsBuyerEur)).replace('{old}', String(config.diagnosticsEur));
 ---
 <Layout lang={lang} title={t.meta.title} description={t.meta.description}>
   <SiteHeader t={t} lang={lang} currency={currency} landing />
@@ -125,6 +126,19 @@ const waitHref = config.courseChannel;
     </div>
   </section>
 
+  <section class="sec" aria-labelledby="s-tried">
+    <div class="wrap sec-grid">
+      <h2 class="label" id="s-tried">{t.tried.label}</h2>
+      <div>
+        <p class="lead">{t.tried.lead}</p>
+        <ul class="tried">
+          {t.tried.items.map((i) => <li><span class="tried-pct num">{i.pct}%</span>{i.text}</li>)}
+        </ul>
+        <p class="tried-pitch">{split(t.tried.pitch)[0]}<Money />{split(t.tried.pitch)[1]}</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec price-sec" id="price" aria-labelledby="s-price">
     <div class="wrap sec-grid">
       <h2 class="label" id="s-price">{t.price.label}</h2>
@@ -169,6 +183,7 @@ const waitHref = config.courseChannel;
           <h3>{t.next.diagTitle}</h3>
           <p>{t.next.diagText}</p>
           <p class="next-big num">€{config.diagnosticsEur}</p>
+          <p class="next-deal">{fill(t.next.diagDiscount)}</p>
           <a class="btn btn-line" href={diagHref}>{t.next.more}</a>
         </div>
         <div class="next-card">
@@ -457,7 +472,14 @@ const waitHref = config.courseChannel;
   .next-card p { margin-top: 10px; }
   .next-card .next-big { margin-top: 20px; font-size: clamp(36px, 4vw, 44px); line-height: 1; letter-spacing: -0.02em; }
   .next-card .btn { margin-top: auto; }
-  .next-card .next-big + .btn { margin-top: 20px; }
+  .next-card .next-big + .btn, .next-card .next-deal + .btn { margin-top: 20px; }
+  .next-card .next-deal { color: var(--cobalt); font-weight: 600; }
+
+  /* what people already tried: their own survey numbers */
+  .tried { list-style: none; padding: 0; margin-top: 28px; border-top: 1px solid var(--line); }
+  .tried li { display: flex; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .tried-pct { min-width: 2.6em; font-size: clamp(32px, 4vw, 44px); line-height: 1; letter-spacing: -0.02em; color: var(--cobalt); }
+  .tried-pitch { margin-top: 28px; font-weight: 600; max-width: 52ch; }
 
 
   /* payment dialog */

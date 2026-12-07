@@ -9,6 +9,7 @@ const c = copy(Astro.props.lang);
 const t = c.watch;
 const lessons = c.lessons.items;
 const embeds = await lessonEmbeds(lessons.length);
+const fill = (s: string) => s.replace('{now}', String(config.diagnosticsBuyerEur)).replace('{old}', String(config.diagnosticsEur));
 ---
 <Shell lang={Astro.props.lang} title={t.title} noindex>
   <h1>{t.title}</h1>
@@ -35,13 +36,13 @@ const embeds = await lessonEmbeds(lessons.length);
   </ol>
   <section class="next">
     <h2>{t.next}</h2>
+    <p class="deal">{fill(t.diagDiscount)}</p>
     <div class="next-links">
-      <a class="btn btn-solid" href={config.diagnosticsChat} rel="noopener">{c.diag.cta}</a>
+      <a class="btn btn-solid" href={config.diagnosticsChat} rel="noopener">{fill(t.diagCta)}</a>
       <a class="btn btn-line" href={config.courseChannel} rel="noopener">{c.next.join}</a>
     </div>
   </section>
   <section class="after">
-    <p>{t.gear}</p>
     <p>{t.review} <a href={config.telegram} rel="noopener">{t.reviewLink}</a></p>
     <p>{t.support} <a href={`mailto:${config.email}`}>{config.email}</a></p>
   </section>
@@ -64,6 +65,7 @@ const embeds = await lessonEmbeds(lessons.length);
   .lesson p { margin-top: 16px; max-width: 64ch; }
   .next { padding-block: 40px; border-bottom: 1px solid var(--line); }
   .next h2 { font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+  .deal { margin-top: 12px; color: var(--cobalt); font-weight: 600; max-width: 52ch; }
   .next-links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
   @media (max-width: 599px) { .next-links .btn { width: 100%; } }
   .after { padding-top: 40px; display: grid; gap: 12px; max-width: 64ch; }

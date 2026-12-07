@@ -121,6 +121,10 @@
       {
         "title": "Equipment optional",
         "text": "2–3 kg dumbbells or 2 water bottles, plus 2 sticks up to shoulder height (paint roller extension poles, mops, skis, ski poles, shovel handles, anything works). You can do without them too."
+      },
+      {
+        "title": "Feedback from me",
+        "text": "You can film yourself doing the workouts and send me the video in a Telegram message. I will go through your technique in detail and give tips to improve your movement."
       }
     ]
   },
@@ -128,6 +132,7 @@
     "label": "about me",
     "body": [
       "I'm Katerina, a posture coach and the founder of MOVA.",
+      "I suffered from back pain for seven years myself: massages, physiotherapists, osteopaths, doctors, swimming, therapeutic exercise. Nothing helped. A posture check showed me the cause of the pain, and I started working on it directly. The pain that had troubled me for 7 years went away within a month and never came back.",
       "I started the first group posture classes in Riga and have helped more than 200 women in studio and online sessions.",
       "My approach is built on mindful movement, an understanding of body mechanics and each person's individual needs.",
       "My goal is to show that a beautiful, strong and functional body can be built without exhausting workouts, strict diets or fighting yourself. Through understanding your body and working with it properly."
@@ -288,7 +293,8 @@
     "courseText": "4 weeks of workouts, talks and support. Pre-sign-up in the Telegram channel.",
     "when": "January",
     "more": "Learn more",
-    "join": "Pre-register for the course"
+    "join": "Pre-register for the course",
+    "diagDiscount": "Lesson buyers get a discount: €{now} instead of €{old}"
   },
   "footer": {
     "disclaimer": "These materials are for educational purposes and do not replace medical advice.",
@@ -334,10 +340,9 @@
     "prep": [
       "A mat and a little free space.",
       "Comfortable clothes, bare feet are fine.",
-      "2–3 kg dumbbells or 2 water bottles, 2 sticks or mops — optional."
+      "Optional equipment: 2–3 kg dumbbells or 2 water bottles, plus 2 sticks up to shoulder height (paint roller extension poles, mops, skis, ski poles, shovel handles, anything works). You can do without them too."
     ],
     "placeholder": "The video will appear here",
-    "gear": "Optional equipment: 2–3 kg dumbbells or 2 water bottles, 2 shoulder-height sticks (mops, ski poles). You can do without them.",
     "review": "Finished the lessons? Tell us how it feels: a review helps a lot.",
     "reviewLink": "Write on Telegram",
     "support": "Something not working? Write to us:",
@@ -346,7 +351,9 @@
     "once": "This sign-in link works once: after you tap it, the lessons open and stay open on this device.",
     "usedTitle": "This link has already been used",
     "used": "Sign-in links work once. To open the lessons on this device, request a new one: it will go to the email you used at checkout.",
-    "newLink": "Get a new link"
+    "newLink": "Get a new link",
+    "diagDiscount": "As a lesson buyer, you get the posture check for €{now} instead of €{old}.",
+    "diagCta": "Posture check for €{now}"
   },
   "notFound": {
     "title": "Page not found",
@@ -466,5 +473,28 @@
         ]
       }
     ]
+  },
+  "tried": {
+    "label": "what you have tried",
+    "lead": "I surveyed my audience: what people had already tried to fix their posture, without results.",
+    "items": [
+      {
+        "pct": 70,
+        "text": "Gym"
+      },
+      {
+        "pct": 58,
+        "text": "Yoga and Pilates"
+      },
+      {
+        "pct": 41,
+        "text": "Physiotherapy"
+      },
+      {
+        "pct": 36,
+        "text": "Massage"
+      }
+    ],
+    "pitch": "You have already spent time and money on what did not help. Start with the foundation: 3 lessons for {price}."
   }
 }
