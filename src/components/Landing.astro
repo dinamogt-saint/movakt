@@ -198,10 +198,9 @@ const fill = (s: string) => s.replace('{now}', String(config.diagnosticsBuyerEur
 
   <SiteFooter t={t} lang={lang} />
 
-  <div class="sticky" data-sticky>
-    <span class="sticky-price num"><s class="old"><Money old /></s> <Money /></span>
-    <button class="btn btn-solid" type="button" data-pay>{t.sticky.buy}</button>
-  </div>
+  <button class="to-top" type="button" data-to-top hidden aria-label={t.toTop}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" /></svg>
+  </button>
 
   <dialog class="pay" data-pay-dialog aria-labelledby="pay-title">
     <form class="pay-form" data-pay-form data-lang={lang} data-tribute={config.tributeUrl} novalidate>
@@ -233,11 +232,17 @@ const fill = (s: string) => s.replace('{now}', String(config.diagnosticsBuyerEur
 </Layout>
 
 <script>
-  // Sticky buy bar: always on (mobile only via CSS), hidden while the price block is visible.
-  const bar = document.querySelector<HTMLElement>('[data-sticky]');
-  const priceSec = document.getElementById('price');
-  if (bar && priceSec) {
-    new IntersectionObserver(([e]) => bar.toggleAttribute('hidden', e.isIntersecting)).observe(priceSec);
+  // Back-to-top (phones only via CSS): appears after one screen of scrolling; focus returns to the logo for keyboard users.
+  const toTop = document.querySelector<HTMLButtonElement>('[data-to-top]');
+  if (toTop) {
+    let ticking = false;
+    const sync = () => { toTop.hidden = scrollY < innerHeight; ticking = false; };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+    sync();
+    toTop.addEventListener('click', () => {
+      scrollTo({ top: 0 }); // html scroll-behavior: smooth, or instant under reduced motion
+      document.querySelector<HTMLElement>('.logo')?.focus({ preventScroll: true });
+    });
   }
 
   // Reviews drift on their own; a touch, wheel, hover or focus hands the row to the visitor, drift resumes 3 s later.
@@ -518,17 +523,17 @@ const fill = (s: string) => s.replace('{now}', String(config.diagnosticsBuyerEur
   .pay-submit:disabled { opacity: 0.6; cursor: progress; }
   .pay-terms { font-size: 13px; color: var(--muted); }
 
-  /* sticky buy bar, mobile only */
-  .sticky {
-    position: fixed; inset: auto 0 0 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-    --ink: #ffffff; --bg: #15171c;
-    background: var(--bg); color: var(--ink);
+  /* back to top, phones only: 48px target, clears the home indicator */
+  .to-top {
+    position: fixed; z-index: 10;
+    right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom));
+    width: 48px; height: 48px; display: grid; place-items: center;
+    background: var(--ink); color: var(--bg); border: 1px solid var(--bg); cursor: pointer;
+    animation: to-top-in 180ms ease-out;
   }
-  .sticky[hidden] { display: none; }
-  .sticky-price { font-size: 24px; font-weight: 500; white-space: nowrap; }
-  .sticky .old { color: rgb(255 255 255 / 0.55); }
-  .sticky .btn { min-width: 0; padding-inline: 18px; white-space: nowrap; }
-  @media (min-width: 900px) { .sticky { display: none; } }
+  .to-top[hidden] { display: none; }
+  .to-top:active { transform: scale(0.94); }
+  @keyframes to-top-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .to-top { animation: none; } }
+  @media (min-width: 900px) { .to-top { display: none; } }
 </style>

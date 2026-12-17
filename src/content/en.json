@@ -327,9 +327,6 @@
     "lost": "Lost your lesson link?",
     "contacts": "Contacts"
   },
-  "sticky": {
-    "buy": "Buy the lessons"
-  },
   "mail": {
     "subject": "Your lessons are ready",
     "hello": "Hello!",
@@ -337,8 +334,7 @@
     "open": "Open the lessons",
     "tips": "Watch them in order and find 15–20 minutes when no one will disturb you. If something doesn't open or you have questions about the exercises, message me on Telegram, I'm here:",
     "bye": "Enjoy your practice!",
-    "sign": "Katerina",
-    "waiverCheckout": "I want access to the lessons right away and understand that I thereby lose my 14-day right of withdrawal."
+    "sign": "Katerina"
   },
   "thanks": {
     "title": "Payment received",
@@ -514,5 +510,6 @@
       }
     ],
     "pitch": "You have already spent time and money on what did not help. Start with the foundation: 3 lessons for {price}."
-  }
+  },
+  "toTop": "Back to top"
 }

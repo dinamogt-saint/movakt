@@ -139,8 +139,6 @@ export async function createCheckoutSession(opts: { email: string; lang: Lang; b
     success_url: `${opts.base}/${opts.lang}/thanks?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${opts.base}/${opts.lang}#price`,
     'metadata[lang]': opts.lang,
-    'consent_collection[terms_of_service]': 'required',
-    'custom_text[terms_of_service_acceptance][message]': t.mail.waiverCheckout,
   });
   if (env.STRIPE_PRICE_ID_EUR) {
     p.set('line_items[0][price]', env.STRIPE_PRICE_ID_EUR);
