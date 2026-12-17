@@ -186,7 +186,7 @@ export async function sendAccessEmail(opts: { email: string; lang: Lang; link: s
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: opts.email, subject: m.subject, text, html }),
+    body: JSON.stringify({ from: env.MAIL_FROM, to: opts.email, reply_to: config.email, subject: m.subject, text, html }),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
 }

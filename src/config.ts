@@ -16,7 +16,7 @@ export const config = {
   courseChannel: 'https://t.me/+MEPYbXfRhWxhODI0',
   instagram: 'https://www.instagram.com/kate.himicheva/',
   telegram: 'https://t.me/katerinahim',
-  email: 'hello@movakate.com', // placeholder until support contact is confirmed
+  email: 'hellomovakate@gmail.com',
 };
 
 export type Currency = 'eur' | 'rub';
