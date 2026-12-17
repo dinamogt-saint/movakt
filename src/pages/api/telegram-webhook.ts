@@ -22,6 +22,7 @@ export const POST: APIRoute = async ({ request }) => {
   const update = (await request.json().catch(() => ({}))) as { message?: { chat?: { id: number; type: string } } };
   const chat = update.message?.chat;
   if (!chat || chat.type !== 'private') return json({ ok: true });
+  console.log('tg message from', chat.id); // support: match a buyer's complaint to their Telegram id
   // Any message counts as /start: the buyer gets a fresh one-time link, or instructions if no payment is on file.
   if (!(await sendTelegramAccess(chat.id, siteUrl(request)))) {
     await telegram('sendMessage', {
