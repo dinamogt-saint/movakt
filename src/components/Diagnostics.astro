@@ -1,5 +1,5 @@
 ---
-// Posture check page (variant B from Claude Design + the dark sticky bar from C).
+// Posture check page (variant B from Claude Design).
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -39,22 +39,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     </section>
   </main>
 
-  <div class="bar" data-bar>
-    <span class="bar-price num">{price}</span>
-    <a class="btn" href={bookHref}>{d.ctaShort}</a>
-  </div>
-
   <SiteFooter t={t} lang={lang} />
 </Layout>
-
-<script>
-  // The bar stays out of the way while the card with the same button is on screen.
-  const bar = document.querySelector<HTMLElement>('[data-bar]');
-  const card = document.querySelector<HTMLElement>('[data-card]');
-  if (bar && card) {
-    new IntersectionObserver(([e]) => bar.classList.toggle('is-off', e.isIntersecting)).observe(card);
-  }
-</script>
 
 <style>
 
@@ -83,21 +69,5 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     .card { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(var(--head-h) + 32px); align-self: start; padding: 32px; }
     .how { grid-column: 1; }
   }
-
-  /* dark sticky bar (variant C): sticks to the bottom of the screen, rests above the footer */
-  .bar {
-    position: sticky; bottom: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-    background: var(--ink); color: #ffffff;
-    transition: opacity 0.2s, transform 0.2s;
-  }
-  .bar.is-off { opacity: 0; transform: translateY(100%); pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
-  .bar-price { font-size: 26px; font-weight: 500; }
-  .bar .btn { min-width: 160px; background: #ffffff; color: var(--ink); border-color: #ffffff; }
-  .bar .btn:hover { background: transparent; color: #ffffff; }
-  .bar .btn:focus-visible { outline-color: #ffffff; }
-  @media (min-width: 900px) { .bar { display: none; } }
 
 </style>
