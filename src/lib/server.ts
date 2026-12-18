@@ -165,7 +165,7 @@ export { verifyStripeSignature, verifyTributeSignature };
 
 export async function sendAccessEmail(opts: { email: string; lang: Lang; link: string }) {
   const m = copy(opts.lang).mail;
-  const tg = config.telegram;
+  const tg = config.telegramDm;
   const text = [m.hello, '', m.body, opts.link, '', m.tips, tg, '', m.bye, m.sign].join('\n');
   // Copy is ours and the link is a URL-safe token, so nothing here needs escaping.
   const p = 'margin:0 0 16px;font:16px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#15171c';

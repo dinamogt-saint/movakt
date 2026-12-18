@@ -6,7 +6,7 @@ import { env, json, sendTelegramAccess, siteUrl, telegram, telegramSecret } from
 export const prerender = false;
 const b = ru.bot;
 const buyButton = { text: b.buy.replace('{price}', String(config.priceRub)), url: config.tributeUrl };
-const askButton = { text: b.ask, url: config.telegram };
+const askButton = { text: b.ask, url: config.telegramDm };
 
 // Opening this URL once points the bot at this site and sets its command menu. Harmless to repeat.
 export const GET: APIRoute = async ({ request }) => {

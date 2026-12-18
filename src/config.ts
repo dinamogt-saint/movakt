@@ -15,7 +15,8 @@ export const config = {
   diagnosticsChat: 'https://t.me/m/Jesi5SlTNTlk',
   courseChannel: 'https://t.me/+MEPYbXfRhWxhODI0',
   instagram: 'https://www.instagram.com/kate.himicheva/',
-  telegram: 'https://t.me/katerinahim',
+  telegram: 'https://t.me/katerinahim', // channel
+  telegramDm: 'https://t.me/katerinahimicheva', // Katya's personal chat: questions, reviews
   email: 'hellomovakate@gmail.com',
 };
 
