@@ -3,7 +3,9 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
-    "MAIL_FROM": "MOVA KATE <hello@movakate.com>"
+    "MAIL_FROM": "MOVA KATE <hello@movakate.com>",
+    // Only purchases of these Tribute products grant access (the 990 ₽ lessons product).
+    "TRIBUTE_PRODUCT_IDS": "194417"
   },
   // Deploy fails until movakate.com is in this Cloudflare account. www → root is a dashboard Redirect Rule.
   "workers_dev": true, // keep the old link Katya already has working
