@@ -404,7 +404,7 @@
         "h": "Payment",
         "p": [
           "Card payments (Visa, Mastercard, Apple Pay, Google Pay) are processed by Stripe; your lesson link is sent to the email you enter.",
-          "Rouble payments are processed by Tribute in Telegram; your lesson link arrives in a message from Tribute, and Tribute's own terms also apply.",
+          "Rouble payments are processed by Tribute in Telegram; your lesson link comes from our bot @movakate_bot in Telegram, and Tribute's own terms also apply.",
           "We never see or store your card details."
         ]
       },
@@ -450,7 +450,7 @@
         "h": "What we collect",
         "p": [
           "When you pay by card: the email your lesson link goes to, and the amount and time of payment. Only Stripe receives your card details; we never see them.",
-          "When you pay through Tribute: we receive none of your data; Tribute sends your lesson link in Telegram.",
+          "When you pay through Tribute: we receive only your Telegram ID from Tribute, so our bot @movakate_bot can send your lesson link.",
           "Technical data: your IP address when you ask for the lesson link again, to limit spam. After you sign in with the link, your browser keeps a sign-in cookie so the lessons stay open on that device. The site remembers your chosen currency (€ or ₽) in your browser. We use no advertising or analytics cookies."
         ]
       },
