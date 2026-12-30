@@ -4,7 +4,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
     "MAIL_FROM": "MOVA KATE <hello@movakate.com>"
-    // TRIBUTE_PRODUCT_IDS unset: every Tribute product grants access. Set it to LNb's id (from the log) after its first purchase.
+    // TRIBUTE_PRODUCT_IDS unset: every Tribute product grants access. Set it to 194417 (OzL) once the old product LNb is off sale.
   },
   // Deploy fails until movakate.com is in this Cloudflare account. www → root is a dashboard Redirect Rule.
   "workers_dev": true, // keep the old link Katya already has working
